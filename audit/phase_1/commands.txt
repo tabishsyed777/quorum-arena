@@ -1,0 +1,3 @@
+/Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/bin/python -m ruff check src tests scripts
+/Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/bin/python -m mypy src
+/Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/bin/python -m pytest --junitxml=/Users/tabzz/.gemini/antigravity/scratch/quorum-arena/audit/phase_1/junit.xml --cov=quorum_arena --cov-report=xml:/Users/tabzz/.gemini/antigravity/scratch/quorum-arena/audit/phase_1/coverage.xml -v
