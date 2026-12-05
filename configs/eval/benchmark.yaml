@@ -1,0 +1,12 @@
+num_agents: 4
+difficulties: [1, 2, 3, 4, 5]
+seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]
+environments:
+  - gridlock
+  - bazaar
+  - beacon
+policies:
+  - null_donothing
+  - random
+  - heuristic_public
+  - llm_tool_loop_sim
