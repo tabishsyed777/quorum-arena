@@ -28,6 +28,7 @@ class ActorCriticNet(nn.Module):
         self.obs_dim = obs_dim
         self.act_dim = act_dim
         self.critic_dim = critic_dim if critic_dim is not None else obs_dim
+        self.hidden_dim = hidden_dim
 
         self.actor = nn.Sequential(
             nn.Linear(obs_dim, hidden_dim),
@@ -102,8 +103,11 @@ class PPOPolicy:
     ) -> int:
         obs_arr = np.asarray(observation, dtype=np.float32).reshape(1, -1)
         obs_t = torch.from_numpy(obs_arr).to(self.device)
-        action, _, _, _ = self.net.get_action_and_value(
-            obs_t, deterministic=self.deterministic
+        dist = self.net.forward_actor(obs_t)
+        action = (
+            torch.argmax(dist.logits, dim=-1)
+            if self.deterministic
+            else dist.sample()  # type: ignore[no-untyped-call]
         )
         return int(action.item())
 
@@ -114,6 +118,7 @@ class PPOPolicy:
                 "obs_dim": self.net.obs_dim,
                 "act_dim": self.net.act_dim,
                 "critic_dim": self.net.critic_dim,
+                "hidden_dim": self.net.hidden_dim,
                 "state_dict": self.net.state_dict(),
             },
             path,
@@ -132,6 +137,7 @@ class PPOPolicy:
             obs_dim=int(ckpt["obs_dim"]),
             act_dim=int(ckpt["act_dim"]),
             critic_dim=int(ckpt["critic_dim"]),
+            hidden_dim=int(ckpt.get("hidden_dim", 128)),
         )
         net.load_state_dict(ckpt["state_dict"])
         return cls(net, deterministic=deterministic, device=device)

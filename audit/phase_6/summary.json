@@ -1,0 +1,16 @@
+{
+  "phase": 6,
+  "git_head_before_commit": "867095eb313a8934f9c4e2842c083e118f913214",
+  "ruff_exit": 0,
+  "mypy_exit": 0,
+  "pytest_exit": 0,
+  "junit": {
+    "tests": 89,
+    "passed": 89,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "line_coverage_pct": 93.66,
+  "tests_modified_after_snapshot": 0
+}

@@ -1,0 +1,22 @@
+env_name: bazaar
+algo: selfplay_pbt
+num_agents: 4
+population_size: 3
+seed: 0
+total_generations: 16
+episodes_per_gen: 4
+gamma: 0.99
+gae_lambda: 0.95
+clip_eps: 0.2
+lr: 0.0005
+ent_coef: 0.03
+vf_coef: 0.5
+ppo_epochs: 4
+minibatch_size: 64
+hidden_dim: 128
+curriculum: true
+fixed_difficulty: 3
+device: auto
+use_wandb: true
+eval_seeds: [500, 501, 502, 503, 504]
+eval_difficulties: [1, 2, 3, 4, 5]
