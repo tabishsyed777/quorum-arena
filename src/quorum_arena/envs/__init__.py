@@ -1,5 +1,6 @@
 """QuorumArena benchmark environments."""
 
+from quorum_arena.envs.bazaar import BazaarEnv
 from quorum_arena.envs.gridlock import GridLockEnv
 
-__all__ = ["GridLockEnv"]
+__all__ = ["BazaarEnv", "GridLockEnv"]
