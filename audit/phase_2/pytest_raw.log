@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=215543645
+hypothesis profile 'default'
+rootdir: /Users/tabzz/.gemini/antigravity/scratch/quorum-arena
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, platformdirs-4.14.9, randomly-5.1.0, hypothesis-6.170.29, anyio-4.16.0
+collecting ... collected 36 items
+
+tests/unit/test_core_framework.py::test_agent_id_bounds_and_canonical_order PASSED [  2%]
+tests/unit/test_core_framework.py::test_property_scenario_and_comm_determinism PASSED [  5%]
+tests/unit/test_core_framework.py::test_comm_channel_limits_topology_noise_and_ablation PASSED [  8%]
+tests/unit/test_core_framework.py::test_reward_modes_separate_from_authoritative_score PASSED [ 11%]
+tests/unit/test_core_framework.py::test_lifecycle_guards_and_parallel_isolation PASSED [ 13%]
+tests/unit/test_core_framework.py::test_evaluator_runs_policies_and_computes_cis PASSED [ 16%]
+tests/unit/test_core_framework.py::test_deterministic_replay_across_fresh_subprocesses PASSED [ 19%]
+tests/envs/test_gridlock.py::test_neighbor_only_communication_topology PASSED [ 22%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[1-2] PASSED [ 25%]
+tests/envs/test_gridlock.py::test_independent_delay_matches_scorer_from_public_observations PASSED [ 27%]
+tests/envs/test_gridlock.py::test_donothing_vs_fixed_time_vs_adaptive_heuristic PASSED [ 30%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[5-9] PASSED [ 33%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[3-9] PASSED [ 36%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[5-16] PASSED [ 38%]
+tests/envs/test_gridlock.py::test_min_green_and_clearance_prevent_flicker_exploit PASSED [ 41%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[1-4] PASSED [ 44%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[3-2] PASSED [ 47%]
+tests/envs/test_gridlock.py::test_difficulty_scales_incidents_and_capacity PASSED [ 50%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[1-16] PASSED [ 52%]
+tests/envs/test_gridlock.py::test_scorer_reads_engine_state_only PASSED  [ 55%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[5-2] PASSED [ 58%]
+tests/envs/test_gridlock.py::test_spillback_and_incident_behavior PASSED [ 61%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[1-9] PASSED [ 63%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[3-4] PASSED [ 66%]
+tests/envs/test_gridlock.py::test_text_adapter_with_gridlock PASSED      [ 69%]
+tests/envs/test_gridlock.py::test_partial_observability_and_no_hidden_state_leak PASSED [ 72%]
+tests/envs/test_gridlock.py::test_scenario_generator_determinism_and_seed_sensitivity PASSED [ 75%]
+tests/envs/test_gridlock.py::test_reward_mode_does_not_alter_authoritative_score PASSED [ 77%]
+tests/envs/test_gridlock.py::test_deterministic_replay_gridlock PASSED   [ 80%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[3-16] PASSED [ 83%]
+tests/envs/test_gridlock.py::test_pettingzoo_parallel_and_aec_gridlock PASSED [ 86%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[5-4] PASSED [ 88%]
+tests/envs/test_gridlock.py::test_lifecycle_and_invalid_actions_gridlock PASSED [ 91%]
+tests/unit/test_wrappers.py::test_pettingzoo_aec_api_compliance PASSED   [ 94%]
+tests/unit/test_wrappers.py::test_text_interface_prompt_and_tool_call_parsing PASSED [ 97%]
+tests/unit/test_wrappers.py::test_pettingzoo_parallel_api_compliance PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/envs/test_gridlock.py::test_pettingzoo_parallel_and_aec_gridlock
+tests/unit/test_wrappers.py::test_pettingzoo_aec_api_compliance
+  /Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/lib/python3.11/site-packages/pettingzoo/test/api_test.py:151: UserWarning: Observation numpy array is all zeros.
+    warnings.warn("Observation numpy array is all zeros.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/tabzz/.gemini/antigravity/scratch/quorum-arena/audit/phase_2/junit.xml -
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.18-final-0 _______________
+
+Coverage XML written to file /Users/tabzz/.gemini/antigravity/scratch/quorum-arena/audit/phase_2/coverage.xml
+======================== 36 passed, 2 warnings in 1.81s ========================
