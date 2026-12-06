@@ -1,0 +1,110 @@
+{
+  "scorer": {
+    "covered_lines": 83,
+    "total_lines": 83,
+    "coverage_pct": 100.0,
+    "files": {
+      "core/scorer.py": {
+        "covered": 23,
+        "total": 23,
+        "pct": 100.0
+      },
+      "envs/gridlock/scorer.py": {
+        "covered": 20,
+        "total": 20,
+        "pct": 100.0
+      },
+      "envs/bazaar/scorer.py": {
+        "covered": 23,
+        "total": 23,
+        "pct": 100.0
+      },
+      "envs/beacon/scorer.py": {
+        "covered": 17,
+        "total": 17,
+        "pct": 100.0
+      }
+    }
+  },
+  "generator": {
+    "covered_lines": 260,
+    "total_lines": 279,
+    "coverage_pct": 93.19,
+    "files": {
+      "core/scenario.py": {
+        "covered": 72,
+        "total": 86,
+        "pct": 83.72
+      },
+      "envs/gridlock/scenario.py": {
+        "covered": 71,
+        "total": 72,
+        "pct": 98.61
+      },
+      "envs/bazaar/scenario.py": {
+        "covered": 60,
+        "total": 61,
+        "pct": 98.36
+      },
+      "envs/beacon/scenario.py": {
+        "covered": 57,
+        "total": 60,
+        "pct": 95.0
+      }
+    }
+  },
+  "comm": {
+    "covered_lines": 114,
+    "total_lines": 125,
+    "coverage_pct": 91.2,
+    "files": {
+      "core/comm.py": {
+        "covered": 114,
+        "total": 125,
+        "pct": 91.2
+      }
+    }
+  },
+  "env_core": {
+    "covered_lines": 837,
+    "total_lines": 857,
+    "coverage_pct": 97.67,
+    "files": {
+      "core/base_env.py": {
+        "covered": 160,
+        "total": 170,
+        "pct": 94.12
+      },
+      "envs/gridlock/engine.py": {
+        "covered": 111,
+        "total": 112,
+        "pct": 99.11
+      },
+      "envs/gridlock/env.py": {
+        "covered": 91,
+        "total": 92,
+        "pct": 98.91
+      },
+      "envs/bazaar/ledger.py": {
+        "covered": 146,
+        "total": 149,
+        "pct": 97.99
+      },
+      "envs/bazaar/env.py": {
+        "covered": 90,
+        "total": 91,
+        "pct": 98.9
+      },
+      "envs/beacon/engine.py": {
+        "covered": 116,
+        "total": 116,
+        "pct": 100.0
+      },
+      "envs/beacon/env.py": {
+        "covered": 123,
+        "total": 127,
+        "pct": 96.85
+      }
+    }
+  }
+}

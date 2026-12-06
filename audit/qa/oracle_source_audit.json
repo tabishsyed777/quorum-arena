@@ -1,0 +1,54 @@
+{
+  "source_file": "src/quorum_arena/policies/heuristic.py",
+  "source_text": "\"\"\"Public-observation-only heuristic / oracle baseline policies for all three environments.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Any\n\nimport gymnasium as gym\nimport numpy as np\n\nfrom quorum_arena.core.scenario import make_rng\nfrom quorum_arena.core.types import AgentID\nfrom quorum_arena.envs.bazaar.solver import myopic_best_response_action\n\n\nclass GridLockHeuristicPolicy:\n    \"\"\"Adaptive max-pressure signal controller using ONLY local public observations.\"\"\"\n\n    def __init__(self, use_comm: bool = True) -> None:\n        self._use_comm = use_comm\n        self._agent_id: AgentID = \"agent_00\"\n\n    def reset(self, agent_id: AgentID, scenario_public: dict[str, Any]) -> None:\n        self._agent_id = agent_id\n\n    def act(\n        self,\n        observation: Any,\n        action_space: gym.Space[Any],\n        info: dict[str, Any],\n    ) -> Any:\n        vec = np.asarray(observation, dtype=np.float32)\n        cur_phase = round(float(vec[8]))\n        ns_q = float(vec[0] + vec[1]) * (1.0 - 0.25 * float(vec[4] + vec[5]))\n        ew_q = float(vec[2] + vec[3]) * (1.0 - 0.25 * float(vec[6] + vec[7]))\n\n        # Incorporate neighbor pressure message nudge if available\n        msg_pressure = float(vec[13]) * 0.1\n        if cur_phase == 0:\n            action = 1 if (ns_q < 1.0 and ew_q >= 1.0) or (ew_q > ns_q + 3.0 + msg_pressure) else 0\n        else:\n            action = 0 if (ew_q < 1.0 and ns_q >= 1.0) or (ns_q > ew_q + 3.0 + msg_pressure) else 1\n\n        if self._use_comm:\n            total_q = float(np.sum(vec[:4]))\n            return {\n                \"action\": action,\n                \"comm\": {\"recipient\": \"broadcast\", \"payload\": f\"{total_q:.1f}\"},\n            }\n        return action\n\n\nclass BazaarHeuristicPolicy:\n    \"\"\"Myopic utility-maximizing trader using ONLY own valuation and public order book.\"\"\"\n\n    def __init__(self, seed: int = 0) -> None:\n        self._seed = seed\n        self._agent_id: AgentID = \"agent_00\"\n        self._rng = make_rng(seed, \"bazaar_heuristic\")\n\n    def reset(self, agent_id: AgentID, scenario_public: dict[str, Any]) -> None:\n        self._agent_id = agent_id\n        self._rng = make_rng(self._seed, agent_id, int(scenario_public.get(\"difficulty\", 1)))\n\n    def act(\n        self,\n        observation: Any,\n        action_space: gym.Space[Any],\n        info: dict[str, Any],\n    ) -> int:\n        return myopic_best_response_action(\n            agent_id=self._agent_id,\n            inventory=info[\"inventory\"],\n            cash=int(info[\"cash\"]),\n            marginal_values=info[\"marginal_values\"],\n            synergy=info.get(\"synergy\"),\n            visible_orders=info[\"visible_orders\"],\n            rng=self._rng,\n        )\n\n\ndef _move_toward(cur: list[int], target: list[int]) -> int:\n    dr = target[0] - cur[0]\n    dc = target[1] - cur[1]\n    if abs(dr) + abs(dc) == 0:\n        return 0\n    if abs(dr) >= abs(dc):\n        return 2 if dr > 0 else 1\n    return 3 if dc > 0 else 4\n\n\nclass BeaconHeuristicPolicy:\n    \"\"\"Public-observation-only search, quorum coordination, and delivery policy.\"\"\"\n\n    def __init__(self, seed: int = 0, use_comm: bool = True) -> None:\n        self._seed = seed\n        self._use_comm = use_comm\n        self._agent_id: AgentID = \"agent_00\"\n        self._rng = make_rng(seed, \"beacon_heuristic\")\n        self._goal: list[int] = [1, 1]\n        self._shared_target: list[int] | None = None\n        self._prev_pos: list[int] | None = None\n        self._step = 0\n\n    def reset(self, agent_id: AgentID, scenario_public: dict[str, Any]) -> None:\n        self._agent_id = agent_id\n        self._rng = make_rng(self._seed, agent_id, int(scenario_public.get(\"difficulty\", 1)))\n        gh, gw = scenario_public.get(\"grid_shape\", [8, 8])\n        idx = int(agent_id.split(\"_\")[1])\n        corners = [[1, 1], [1, gw - 2], [gh - 2, 1], [gh - 2, gw - 2]]\n        self._goal = list(corners[idx % len(corners)])\n        self._shared_target = None\n        self._prev_pos = None\n        self._step = 0\n\n    def act(\n        self,\n        observation: Any,\n        action_space: gym.Space[Any],\n        info: dict[str, Any],\n    ) -> Any:\n        self._step += 1\n        pos: list[int] = list(info[\"pos\"])\n        depot: list[int] = list(info[\"depot\"])\n        gh, gw = info[\"grid_shape\"]\n        vis: list[dict[str, Any]] = info.get(\"visible_beacons\", [])\n\n        if self._use_comm:\n            for m in info.get(\"messages\", []):\n                payload = str(m.get(\"payload\", \"\"))\n                if payload.startswith(\"B:\"):\n                    parts = payload[2:].split(\",\")\n                    if len(parts) == 2:\n                        self._shared_target = [int(parts[0]), int(parts[1])]\n\n        if info.get(\"carrying\") is not None:\n            if max(abs(pos[0] - depot[0]), abs(pos[1] - depot[1])) <= 1:\n                act = 6\n            else:\n                act = _move_toward(pos, depot)\n                if self._prev_pos == pos and self._step > 1:\n                    act = int(self._rng.integers(1, 5))\n            self._prev_pos = pos\n            return act\n\n        if vis:\n            b = vis[0]\n            bpos = list(b[\"pos\"])\n            dist = max(abs(pos[0] - bpos[0]), abs(pos[1] - bpos[1]))\n            act = 5 if dist <= 1 else _move_toward(pos, bpos)\n            self._prev_pos = pos\n            if self._use_comm and int(b.get(\"required_agents\", 1)) >= 2:\n                return {\n                    \"action\": act,\n                    \"comm\": {\"recipient\": \"broadcast\", \"payload\": f\"B:{bpos[0]},{bpos[1]}\"},\n                }\n            return act\n\n        target = (\n            self._shared_target\n            if (self._use_comm and self._shared_target is not None)\n            else self._goal\n        )\n        if max(abs(pos[0] - target[0]), abs(pos[1] - target[1])) <= 1:\n            self._goal = [int(self._rng.integers(0, gh)), int(self._rng.integers(0, gw))]\n            if self._shared_target == target:\n                self._shared_target = None\n            target = self._goal\n\n        act = _move_toward(pos, target)\n        if self._prev_pos == pos and self._step > 1:\n            act = int(self._rng.integers(1, 5))\n        self._prev_pos = pos\n        return act\n",
+  "policies": {
+    "GridLockHeuristicPolicy": {
+      "info_fields_read": [],
+      "observation_slices_read": [
+        "vec[0]",
+        "vec[13]",
+        "vec[1]",
+        "vec[2]",
+        "vec[3]",
+        "vec[4]",
+        "vec[5]",
+        "vec[6]",
+        "vec[7]",
+        "vec[8]",
+        "vec[:4]"
+      ],
+      "scenario_public_fields_read": [],
+      "private_field_leaks_detected": []
+    },
+    "BazaarHeuristicPolicy": {
+      "info_fields_read": [
+        "info.get(\"synergy\")",
+        "info[\"cash\"]",
+        "info[\"inventory\"]",
+        "info[\"marginal_values\"]",
+        "info[\"visible_orders\"]"
+      ],
+      "observation_slices_read": [],
+      "scenario_public_fields_read": [
+        "scenario_public.get(\"difficulty\")"
+      ],
+      "private_field_leaks_detected": []
+    },
+    "BeaconHeuristicPolicy": {
+      "info_fields_read": [
+        "info.get(\"carrying\")",
+        "info.get(\"messages\")",
+        "info.get(\"visible_beacons\")",
+        "info[\"depot\"]",
+        "info[\"grid_shape\"]",
+        "info[\"pos\"]"
+      ],
+      "observation_slices_read": [],
+      "scenario_public_fields_read": [
+        "scenario_public.get(\"difficulty\")",
+        "scenario_public.get(\"grid_shape\")"
+      ],
+      "private_field_leaks_detected": []
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "bug": "GridLockEnv TrafficEngine dropped overflow boundary arrivals from total_spawned, letting DoNothing inflate throughput_rate",
+    "how_found": "Phase 2 test failure during initial GridLockEnv audit",
+    "failing_test": "tests/envs/test_gridlock.py::test_donothing_vs_fixed_time_vs_adaptive_heuristic",
+    "before_evidence": "fixed_time=0.4905 < donothing=0.6478 (AssertionError in audit/phase_2/pytest_raw.log)",
+    "after_evidence": "fixed_time=0.2647 > donothing (36/36 passed in audit/phase_2/summary.json)",
+    "fix_commit": "c1c8252"
+  },
+  {
+    "bug": "load_checkpoint / PPOPolicy.load ignored saved hidden_dim and defaulted to 128, crashing on reload of hidden_dim=32 networks",
+    "how_found": "Phase 6 checkpoint reload test failure",
+    "failing_test": "tests/policies/test_training.py::test_bazaar_population_selfplay_produces_checkpoints",
+    "before_evidence": "RuntimeError: size mismatch [32, 47] vs [128, 47] (audit/phase_6/pytest_raw.log)",
+    "after_evidence": "hidden_dim persisted and restored cleanly (89/89 passed in audit/phase_6/summary.json)",
+    "fix_commit": "b36353f"
+  },
+  {
+    "bug": "RewardMode StrEnum stored directly in checkpoint metadata caused torch.load(weights_only=True) UnpicklingError",
+    "how_found": "Phase 6 MAPPO checkpoint reload test failure",
+    "failing_test": "tests/policies/test_training.py::test_mappo_and_ippo_checkpoint_before_after_eval",
+    "before_evidence": "_pickle.UnpicklingError: Unsupported global quorum_arena.core.types.RewardMode",
+    "after_evidence": "_sanitize_meta converts Enums to primitives; weights_only=True succeeds",
+    "fix_commit": "b36353f"
+  },
+  {
+    "bug": "PPOPolicy.act() invoked centralized MAPPO critic (critic_dim=28) on local observation (obs_dim=14) during decentralized inference",
+    "how_found": "Phase 6 MAPPO before-eval failure after fixing weights_only",
+    "failing_test": "tests/policies/test_training.py::test_mappo_and_ippo_checkpoint_before_after_eval",
+    "before_evidence": "RuntimeError: mat1 and mat2 shapes cannot be multiplied (1x14 and 28x32)",
+    "after_evidence": "PPOPolicy.act() calls forward_actor(obs_t) only (CTDE); 89/89 passed",
+    "fix_commit": "b36353f"
+  }
+]

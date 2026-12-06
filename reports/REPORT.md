@@ -35,15 +35,15 @@ Evaluated across `10` seeds x `5` difficulties (`50` episodes per policy/env; `2
 | `gridlock` | `null_donothing` | 50 | 0.230 ± 0.015 | 0.230 | 0.000 ± 0.000 |
 | `gridlock` | `random` | 50 | 0.321 ± 0.081 | 0.230 | 0.092 ± 0.071 |
 | `gridlock` | `heuristic_public` | 50 | 0.420 ± 0.083 | 0.230 | 0.190 ± 0.073 |
-| `gridlock` | `llm_tool_loop_sim` | 25 | 0.391 ± 0.134 | 0.238 | 0.153 ± 0.120 |
+| `gridlock` | `llm_tool_loop_sim [STUB]` | 25 | 0.391 ± 0.134 | 0.238 | 0.153 ± 0.120 |
 | `bazaar` | `null_donothing` | 50 | 0.000 ± 0.000 | 0.000 | 0.000 ± 0.000 |
 | `bazaar` | `random` | 50 | 6.520 ± 5.426 | 0.000 | 6.520 ± 5.426 |
 | `bazaar` | `heuristic_public` | 50 | 54.280 ± 5.793 | 0.000 | 54.280 ± 5.793 |
-| `bazaar` | `llm_tool_loop_sim` | 25 | 0.000 ± 0.000 | 0.000 | 0.000 ± 0.000 |
+| `bazaar` | `llm_tool_loop_sim [STUB]` | 25 | 0.000 ± 0.000 | 0.000 | 0.000 ± 0.000 |
 | `beacon` | `null_donothing` | 50 | -18.750 ± 1.015 | -18.750 | 0.000 ± 0.000 |
 | `beacon` | `random` | 50 | -20.360 ± 2.388 | -18.750 | -1.610 ± 2.470 |
 | `beacon` | `heuristic_public` | 50 | 33.110 ± 4.750 | -18.750 | 51.860 ± 4.631 |
-| `beacon` | `llm_tool_loop_sim` | 25 | -7.350 ± 6.127 | -18.750 | 11.400 ± 5.313 |
+| `beacon` | `llm_tool_loop_sim [STUB]` | 25 | -7.350 ± 6.127 | -18.750 | 11.400 ± 5.313 |
 
 **BazaarEnv Competitive Metrics (difficulty 2, N=4):**
 - Pairwise Elo ratings: `heuristic = 1191.0`, `random = 940.6`, `null = 868.4`
@@ -126,6 +126,6 @@ Every training run saved both its step-0 (`before`) and post-training (`after`) 
 
 ## 7. Limitations & Future Work
 
-1. **Short Local PPO Budgets & Bazaar Exploration:** On 6-core CPU budgets (25 MAPPO updates / 16 self-play generations), `BeaconEnv` MAPPO and `BazaarEnv` self-play underperform domain heuristics. Action masking over invalid bids/asks in `BazaarEnv` and longer GPU runs (24GB GPU / Colab configs provided) are natural next steps.
-2. **Live External LLM API Benchmark:** `OpenAICompatibleLLMClient` is implemented and tested at the tool-loop boundary, while live remote API evaluation is marked **NOT RUN** (no external API credentials configured in offline sandbox); offline runs used `RuleGuidedToolLLMClient`.
+1. **Short Local PPO Budgets & Bazaar Exploration:** On 6-core CPU budgets (25 MAPPO updates / 16 self-play generations), `BeaconEnv` MAPPO and `BazaarEnv` self-play underperform domain heuristics. Action masking over invalid bids/asks in `BazaarEnv` and longer GPU runs via `audit/colab_gpu_check.ipynb` are natural next steps.
+2. **Live External LLM API Benchmark:** `OpenAICompatibleLLMClient` is implemented and tested at the tool-loop boundary; offline Phase 5 runs used `RuleGuidedToolLLMClient [STUB]` (not a real LLM).
 3. **CUDA Backend Verification:** CUDA execution path is implemented via `select_device("auto")` but **NOT RUN** on the arm64 macOS development host.

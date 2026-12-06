@@ -14,9 +14,13 @@ from quorum_arena.policies.ppo_networks import ActorCriticNet, PPOPolicy
 
 
 def select_device(requested: str = "auto") -> torch.device:
-    """Select compute device cleanly for 24GB GPU / Colab or local CPU."""
+    """Select compute device cleanly in priority order: cuda -> mps -> cpu."""
     if requested == "auto":
-        return torch.device("cuda" if torch.cuda.is_available() else "cpu")
+        if torch.cuda.is_available():
+            return torch.device("cuda")
+        if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+            return torch.device("mps")
+        return torch.device("cpu")
     return torch.device(requested)
 
 

@@ -1,0 +1,14 @@
+{
+  "offline_runs_found": 3,
+  "offline_run_dirs": [
+    "wandb/offline-run-20261206_034951-zv18xpaa",
+    "wandb/offline-run-20261206_034956-0f4h1sn4",
+    "wandb/offline-run-20261206_035004-ng8b0kvr"
+  ],
+  "sync_commands": [
+    "wandb sync wandb/offline-run-20261206_034951-zv18xpaa",
+    "wandb sync wandb/offline-run-20261206_034956-0f4h1sn4",
+    "wandb sync wandb/offline-run-20261206_035004-ng8b0kvr"
+  ],
+  "online_sync_status": "NOT RUN (offline environment / no WANDB_API_KEY; run `wandb sync wandb/offline-run-*` when logged in)"
+}

@@ -1,0 +1,5 @@
+shasum -a 256 -c audit/test_hashes.txt
+/Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/bin/python -m ruff check src tests scripts audit
+/Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/bin/python -m mypy src
+/Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/bin/python -m pytest --junitxml=audit/qa/junit.xml --cov=quorum_arena --cov-report=xml:audit/qa/coverage.xml --cov-report=term-missing -v
+/Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/bin/python scripts/run_qa_task1.py --oracle-seeds 500 --perf-episodes 10000

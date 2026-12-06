@@ -1,0 +1,25 @@
+{
+  "cuda_available": false,
+  "mps_available": true,
+  "auto_selected_device": "mps",
+  "devices_tested": {
+    "cpu": {
+      "elapsed_seconds": 1.297,
+      "before_score_mean": 0.738123389649095,
+      "after_score_mean": 0.7014034957440861,
+      "delta": -0.03671989390500885
+    },
+    "mps": {
+      "elapsed_seconds": 2.566,
+      "before_score_mean": 0.738123389649095,
+      "after_score_mean": 0.7848573980253502,
+      "delta": 0.04673400837625519
+    }
+  },
+  "determinism_digests": {
+    "cpu": "4170309aadc922f55605ce29c8b7c8bc264fa8d01477fb0744620792514c4dec",
+    "mps": "4170309aadc922f55605ce29c8b7c8bc264fa8d01477fb0744620792514c4dec"
+  },
+  "cpu_mps_match": true,
+  "cuda_colab_status": "NOT RUN (no CUDA device on arm64 macOS host; run `python audit/colab_gpu_check.py` on CUDA/Colab)"
+}

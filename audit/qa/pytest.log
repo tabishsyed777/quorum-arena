@@ -1,0 +1,215 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/bin/python
+cachedir: .pytest_cache
+Using --randomly-seed=4021346077
+hypothesis profile 'default'
+rootdir: /Users/tabzz/.gemini/antigravity/scratch/quorum-arena
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0, platformdirs-4.14.9, randomly-5.1.0, hypothesis-6.170.29, anyio-4.16.0
+collecting ... collected 142 items
+
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[3-8] PASSED [  0%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[1-4] PASSED [  1%]
+tests/envs/test_bazaar.py::test_bazaar_scenario_determinism PASSED       [  2%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[3-16] PASSED [  2%]
+tests/envs/test_bazaar.py::test_deterministic_replay_bazaar PASSED       [  3%]
+tests/envs/test_bazaar.py::test_text_adapter_and_lifecycle_bazaar PASSED [  4%]
+tests/envs/test_bazaar.py::test_pettingzoo_parallel_and_aec_bazaar PASSED [  4%]
+tests/envs/test_bazaar.py::test_deception_free_chat_cannot_fabricate_trades_or_score PASSED [  5%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[5-8] PASSED [  6%]
+tests/envs/test_bazaar.py::test_order_crossing_accept_and_cancel_mechanics PASSED [  7%]
+tests/envs/test_bazaar.py::test_conservation_and_independent_surplus_check PASSED [  7%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[1-2] PASSED [  8%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[1-16] PASSED [  9%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[5-4] PASSED [  9%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[5-16] PASSED [ 10%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[1-8] PASSED [ 11%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[3-4] PASSED [ 11%]
+tests/envs/test_bazaar.py::test_reward_modes_keep_bazaar_score_invariant PASSED [ 12%]
+tests/envs/test_bazaar.py::test_public_state_hides_private_valuations_and_inventories PASSED [ 13%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[5-2] PASSED [ 14%]
+tests/envs/test_bazaar.py::test_escrow_blocks_selling_unowned_goods PASSED [ 14%]
+tests/envs/test_bazaar.py::test_myopic_best_response_gains_and_milp_upper_bound PASSED [ 15%]
+tests/envs/test_bazaar.py::test_bazaar_scales_n_agents_and_difficulties[3-2] PASSED [ 16%]
+tests/envs/test_gridlock.py::test_text_adapter_with_gridlock PASSED      [ 16%]
+tests/envs/test_gridlock.py::test_scenario_generator_determinism_and_seed_sensitivity PASSED [ 17%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[1-2] PASSED [ 18%]
+tests/envs/test_gridlock.py::test_difficulty_scales_incidents_and_capacity PASSED [ 19%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[1-16] PASSED [ 19%]
+tests/envs/test_gridlock.py::test_neighbor_only_communication_topology PASSED [ 20%]
+tests/envs/test_gridlock.py::test_reward_mode_does_not_alter_authoritative_score PASSED [ 21%]
+tests/envs/test_gridlock.py::test_partial_observability_and_no_hidden_state_leak PASSED [ 21%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[1-4] PASSED [ 22%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[3-9] PASSED [ 23%]
+tests/envs/test_gridlock.py::test_independent_delay_matches_scorer_from_public_observations PASSED [ 23%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[3-16] PASSED [ 24%]
+tests/envs/test_gridlock.py::test_scorer_reads_engine_state_only PASSED  [ 25%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[5-9] PASSED [ 26%]
+tests/envs/test_gridlock.py::test_deterministic_replay_gridlock PASSED   [ 26%]
+tests/envs/test_gridlock.py::test_spillback_and_incident_behavior PASSED [ 27%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[5-2] PASSED [ 28%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[3-2] PASSED [ 28%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[5-4] PASSED [ 29%]
+tests/envs/test_gridlock.py::test_pettingzoo_parallel_and_aec_gridlock PASSED [ 30%]
+tests/envs/test_gridlock.py::test_min_green_and_clearance_prevent_flicker_exploit PASSED [ 30%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[5-16] PASSED [ 31%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[3-4] PASSED [ 32%]
+tests/envs/test_gridlock.py::test_lifecycle_and_invalid_actions_gridlock PASSED [ 33%]
+tests/envs/test_gridlock.py::test_supports_n_agents_and_difficulties[1-9] PASSED [ 33%]
+tests/envs/test_gridlock.py::test_donothing_vs_fixed_time_vs_adaptive_heuristic PASSED [ 34%]
+tests/unit/test_core_framework.py::test_deterministic_replay_across_fresh_subprocesses PASSED [ 35%]
+tests/unit/test_core_framework.py::test_lifecycle_guards_and_parallel_isolation PASSED [ 35%]
+tests/unit/test_core_framework.py::test_comm_channel_limits_topology_noise_and_ablation PASSED [ 36%]
+tests/unit/test_core_framework.py::test_agent_id_bounds_and_canonical_order PASSED [ 37%]
+tests/unit/test_core_framework.py::test_evaluator_runs_policies_and_computes_cis PASSED [ 38%]
+tests/unit/test_core_framework.py::test_reward_modes_separate_from_authoritative_score PASSED [ 38%]
+tests/unit/test_core_framework.py::test_property_scenario_and_comm_determinism PASSED [ 39%]
+tests/unit/test_wrappers.py::test_text_interface_prompt_and_tool_call_parsing PASSED [ 40%]
+tests/unit/test_wrappers.py::test_pettingzoo_parallel_api_compliance PASSED [ 40%]
+tests/unit/test_wrappers.py::test_pettingzoo_aec_api_compliance PASSED   [ 41%]
+tests/policies/test_baselines_and_harness.py::test_bazaar_elo_and_exploitability_proxy PASSED [ 42%]
+tests/policies/test_baselines_and_harness.py::test_llm_policy_tool_loop_and_retry PASSED [ 42%]
+tests/policies/test_baselines_and_harness.py::test_ppo_policy_save_reload_determinism PASSED [ 43%]
+tests/policies/test_baselines_and_harness.py::test_heuristics_beat_null_and_random_across_envs PASSED [ 44%]
+tests/policies/test_ablations_and_exploits.py::test_run_all_ablations_smoke PASSED [ 45%]
+tests/policies/test_ablations_and_exploits.py::test_exploit_auditor_catches_stalling_and_oscillation_loops PASSED [ 45%]
+tests/policies/test_ablations_and_exploits.py::test_paired_compare_computes_exact_ci_and_p_value PASSED [ 46%]
+tests/validation/test_qa_audit.py::test_gridlock_documented_score_and_reward_bounds[4-5] PASSED [ 47%]
+tests/validation/test_qa_audit.py::test_gridlock_documented_score_and_reward_bounds[8-3] PASSED [ 47%]
+tests/validation/test_qa_audit.py::test_gridlock_documented_score_and_reward_bounds[2-5] PASSED [ 48%]
+tests/validation/test_qa_audit.py::test_gridlock_documented_score_and_reward_bounds[8-1] PASSED [ 49%]
+tests/validation/test_qa_audit.py::test_gridlock_documented_score_and_reward_bounds[2-1] PASSED [ 50%]
+tests/validation/test_qa_audit.py::test_gridlock_documented_score_and_reward_bounds[8-5] PASSED [ 50%]
+tests/validation/test_qa_audit.py::test_gridlock_documented_score_and_reward_bounds[4-3] PASSED [ 51%]
+tests/validation/test_qa_audit.py::test_gridlock_documented_score_and_reward_bounds[4-1] PASSED [ 52%]
+tests/validation/test_qa_audit.py::test_gridlock_documented_score_and_reward_bounds[2-3] PASSED [ 52%]
+tests/validation/test_qa_audit.py::test_bazaar_documented_score_and_reward_bounds[2-3] PASSED [ 53%]
+tests/validation/test_qa_audit.py::test_scorer_zero_and_edge_branches_for_100pct_coverage PASSED [ 54%]
+tests/validation/test_qa_audit.py::test_beacon_documented_score_and_reward_bounds[2-5] PASSED [ 54%]
+tests/validation/test_qa_audit.py::test_task2_device_selection_and_compact_llm_client PASSED [ 55%]
+tests/validation/test_qa_audit.py::test_beacon_documented_score_and_reward_bounds[8-1] PASSED [ 56%]
+tests/validation/test_qa_audit.py::test_bazaar_documented_score_and_reward_bounds[4-1] PASSED [ 57%]
+tests/validation/test_qa_audit.py::test_beacon_documented_score_and_reward_bounds[8-3] PASSED [ 57%]
+tests/validation/test_qa_audit.py::test_bazaar_documented_score_and_reward_bounds[4-3] PASSED [ 58%]
+tests/validation/test_qa_audit.py::test_bazaar_documented_score_and_reward_bounds[8-5] PASSED [ 59%]
+tests/validation/test_qa_audit.py::test_beacon_documented_score_and_reward_bounds[4-5] PASSED [ 59%]
+tests/validation/test_qa_audit.py::test_bazaar_documented_score_and_reward_bounds[2-1] PASSED [ 60%]
+tests/validation/test_qa_audit.py::test_beacon_documented_score_and_reward_bounds[2-3] PASSED [ 61%]
+tests/validation/test_qa_audit.py::test_beacon_documented_score_and_reward_bounds[4-1] PASSED [ 61%]
+tests/validation/test_qa_audit.py::test_bazaar_documented_score_and_reward_bounds[8-1] PASSED [ 62%]
+tests/validation/test_qa_audit.py::test_bazaar_documented_score_and_reward_bounds[2-5] PASSED [ 63%]
+tests/validation/test_qa_audit.py::test_beacon_documented_score_and_reward_bounds[4-3] PASSED [ 64%]
+tests/validation/test_qa_audit.py::test_bazaar_documented_score_and_reward_bounds[8-3] PASSED [ 64%]
+tests/validation/test_qa_audit.py::test_beacon_documented_score_and_reward_bounds[2-1] PASSED [ 65%]
+tests/validation/test_qa_audit.py::test_bazaar_documented_score_and_reward_bounds[4-5] PASSED [ 66%]
+tests/validation/test_qa_audit.py::test_beacon_documented_score_and_reward_bounds[8-5] PASSED [ 66%]
+tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[unbounded_reward] PASSED [ 67%]
+tests/validation/test_validation_suite.py::test_comprehensive_lifecycle_all_envs[GridLockEnv] PASSED [ 68%]
+tests/validation/test_validation_suite.py::test_cross_process_determinism_all_envs[BazaarEnv] PASSED [ 69%]
+tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[no_reset] PASSED [ 69%]
+tests/validation/test_validation_suite.py::test_cross_process_determinism_all_envs[BeaconEnv] PASSED [ 70%]
+tests/validation/test_validation_suite.py::test_cross_process_determinism_all_envs[GridLockEnv] PASSED [ 71%]
+tests/validation/test_validation_suite.py::test_null_and_random_match_documented_baselines PASSED [ 71%]
+tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[ignore_seed] PASSED [ 72%]
+tests/validation/test_validation_suite.py::test_all_three_healthy_envs_pass_invariants PASSED [ 73%]
+tests/validation/test_validation_suite.py::test_gridlock_scorer_30_wrong_and_30_correct_outcomes PASSED [ 73%]
+tests/validation/test_validation_suite.py::test_beacon_scorer_30_wrong_and_30_correct_outcomes PASSED [ 74%]
+tests/validation/test_validation_suite.py::test_comprehensive_lifecycle_all_envs[BeaconEnv] PASSED [ 75%]
+tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[scorer_always_1] PASSED [ 76%]
+tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[scorer_always_0] PASSED [ 76%]
+tests/validation/test_validation_suite.py::test_bazaar_scorer_30_wrong_and_30_correct_outcomes PASSED [ 77%]
+tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[leak_hidden_state] PASSED [ 78%]
+tests/validation/test_validation_suite.py::test_comprehensive_lifecycle_all_envs[BazaarEnv] PASSED [ 78%]
+tests/policies/test_training.py::test_bazaar_population_selfplay_produces_checkpoints PASSED [ 79%]
+tests/policies/test_training.py::test_curriculum_schedule_ramps_1_to_5 PASSED [ 80%]
+tests/policies/test_training.py::test_mappo_and_ippo_checkpoint_before_after_eval PASSED [ 80%]
+tests/envs/test_beacon.py::test_pettingzoo_parallel_and_aec_beacon PASSED [ 81%]
+tests/envs/test_beacon.py::test_deterministic_replay_beacon PASSED       [ 82%]
+tests/envs/test_beacon.py::test_beacon_scenario_determinism_and_connectivity PASSED [ 83%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[1-2] PASSED [ 83%]
+tests/envs/test_beacon.py::test_text_adapter_and_lifecycle_beacon PASSED [ 84%]
+tests/envs/test_beacon.py::test_quorum_beacon_requires_two_agents PASSED [ 85%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[5-8] PASSED [ 85%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[5-16] PASSED [ 86%]
+tests/envs/test_beacon.py::test_comm_ablation_switch_improves_search_score PASSED [ 87%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[3-8] PASSED [ 88%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[1-4] PASSED [ 88%]
+tests/envs/test_beacon.py::test_partial_observability_masking_and_no_beacon_leak PASSED [ 89%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[3-2] PASSED [ 90%]
+tests/envs/test_beacon.py::test_independent_energy_and_donothing_baseline_verification PASSED [ 90%]
+tests/envs/test_beacon.py::test_reward_mode_does_not_alter_beacon_scorer PASSED [ 91%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[5-2] PASSED [ 92%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[1-16] PASSED [ 92%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[3-16] PASSED [ 93%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[1-8] PASSED [ 94%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[3-4] PASSED [ 95%]
+tests/envs/test_beacon.py::test_spatial_range_comm_filtering PASSED      [ 95%]
+tests/envs/test_beacon.py::test_beacon_scales_n_and_difficulties[5-4] PASSED [ 96%]
+tests/envs/test_beacon.py::test_beacon_scorer_class_direct PASSED        [ 97%]
+tests/validation/test_scorer_mutations.py::test_gridlock_scorer_exact_components_and_edge_cases PASSED [ 97%]
+tests/validation/test_scorer_mutations.py::test_bazaar_scorer_fairness_and_components_exact PASSED [ 98%]
+tests/validation/test_scorer_mutations.py::test_beacon_scorer_exact_energy_time_and_single_beacon PASSED [ 99%]
+tests/validation/test_scorer_mutations.py::test_core_verify_score_breakdown_kills_all_logic_mutants PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/envs/test_gridlock.py::test_pettingzoo_parallel_and_aec_gridlock
+tests/unit/test_wrappers.py::test_pettingzoo_aec_api_compliance
+  /Users/tabzz/.gemini/antigravity/scratch/quorum-arena/.venv/lib/python3.11/site-packages/pettingzoo/test/api_test.py:151: UserWarning: Observation numpy array is all zeros.
+    warnings.warn("Observation numpy array is all zeros.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /Users/tabzz/.gemini/antigravity/scratch/quorum-arena/audit/qa/junit.xml -
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.11.18-final-0 _______________
+
+Name                                               Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------------------
+src/quorum_arena/__init__.py                           3      0      0      0   100%
+src/quorum_arena/core/__init__.py                      8      0      0      0   100%
+src/quorum_arena/core/base_env.py                    170     10     50      7    90%   74, 85, 111-112, 148, 168->166, 190->189, 254->265, 259-262, 270
+src/quorum_arena/core/comm.py                        125     11     38      9    88%   39, 41, 43, 45, 49, 87, 94, 153-154, 156-157
+src/quorum_arena/core/evaluator.py                    98      1     20      1    98%   84
+src/quorum_arena/core/replay.py                      109     13     30     12    82%   100-102, 106, 108->110, 121, 126, 129, 132, 163, 166, 173, 191, 207
+src/quorum_arena/core/scenario.py                     86     14     38     12    77%   31, 37, 45, 53-55, 72, 94, 106, 159, 161, 163, 167, 169
+src/quorum_arena/core/scorer.py                       23      0     16      0   100%
+src/quorum_arena/core/types.py                        63      2     14      1    96%   87, 120
+src/quorum_arena/envs/__init__.py                      4      0      0      0   100%
+src/quorum_arena/envs/bazaar/__init__.py               6      0      0      0   100%
+src/quorum_arena/envs/bazaar/env.py                   91      1     12      1    98%   84
+src/quorum_arena/envs/bazaar/ledger.py               149      3     48      4    96%   151, 153, 155, 210->186
+src/quorum_arena/envs/bazaar/scenario.py              61      1     18      1    97%   31
+src/quorum_arena/envs/bazaar/scorer.py                23      0      2      0   100%
+src/quorum_arena/envs/bazaar/solver.py                99      4     46      3    95%   62, 94-95, 175
+src/quorum_arena/envs/beacon/__init__.py               5      0      0      0   100%
+src/quorum_arena/envs/beacon/engine.py               116      0     34      0   100%
+src/quorum_arena/envs/beacon/env.py                  127      4     26      5    94%   76, 82, 103, 110, 160->159
+src/quorum_arena/envs/beacon/scenario.py              60      3     28      2    94%   66-67, 86
+src/quorum_arena/envs/beacon/scorer.py                17      0      0      0   100%
+src/quorum_arena/envs/gridlock/__init__.py             5      0      0      0   100%
+src/quorum_arena/envs/gridlock/baseline.py            31      0      6      0   100%
+src/quorum_arena/envs/gridlock/engine.py             112      1     42      1    99%   81
+src/quorum_arena/envs/gridlock/env.py                 92      1     12      1    98%   159
+src/quorum_arena/envs/gridlock/scenario.py            72      1     30      1    98%   54
+src/quorum_arena/envs/gridlock/scorer.py              20      0      0      0   100%
+src/quorum_arena/eval/__init__.py                      4      0      0      0   100%
+src/quorum_arena/eval/ablations.py                   107      0     16      0   100%
+src/quorum_arena/eval/audit_exploits.py              109      9     38      4    90%   35, 41, 44->43, 133-138, 163
+src/quorum_arena/eval/metrics.py                      94      1     22      0    99%   32
+src/quorum_arena/policies/__init__.py                  5      0      0      0   100%
+src/quorum_arena/policies/heuristic.py               105      1     32      3    97%   49, 130->128, 132->128
+src/quorum_arena/policies/llm_policy.py              115     46     30      8    53%   48, 55-62, 72-75, 82-86, 90, 102-105, 142-181, 232-233, 236
+src/quorum_arena/policies/ppo_networks.py             58      0      2      0   100%
+src/quorum_arena/policies/random_policy.py            24      1      2      1    92%   53
+src/quorum_arena/training/__init__.py                  4      0      0      0   100%
+src/quorum_arena/training/checkpoint.py               59     12     18      6    77%   20, 23, 34, 95-109, 116, 121-122
+src/quorum_arena/training/ppo_trainer.py             194      0     22      1    99%   267->270
+src/quorum_arena/training/selfplay.py                157      1     22      2    98%   205->208, 238
+src/quorum_arena/wrappers/__init__.py                  4      0      0      0   100%
+src/quorum_arena/wrappers/pettingzoo_aec.py           10      0      0      0   100%
+src/quorum_arena/wrappers/pettingzoo_parallel.py      52      6      2      1    87%   50, 88, 109-111, 114
+src/quorum_arena/wrappers/text_interface.py          104     38     58      9    55%   116, 120, 123, 125, 148-168, 173, 177-200, 206, 208
+----------------------------------------------------------------------------------------------
+TOTAL                                               2980    185    774     96    91%
+Coverage XML written to file /Users/tabzz/.gemini/antigravity/scratch/quorum-arena/audit/qa/coverage.xml
+======================= 142 passed, 2 warnings in 55.83s =======================

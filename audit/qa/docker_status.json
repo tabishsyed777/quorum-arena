@@ -1,0 +1,8 @@
+{
+  "docker_daemon_available": false,
+  "docker_info_stderr": "failed to connect to the docker API at unix:///Users/tabzz/.orbstack/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /Users/tabzz/.orbstack/run/docker.sock: connect: no such file or directory",
+  "ci_has_docker_build": true,
+  "ci_has_docker_test_job": true,
+  "docker_check_script": "audit/docker_check.sh",
+  "status": "NOT RUN (Docker daemon is not running on host; run `bash audit/docker_check.sh` once Docker Desktop is started)"
+}

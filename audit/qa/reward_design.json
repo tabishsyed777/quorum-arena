@@ -1,0 +1,45 @@
+{
+  "bounds": {
+    "gridlock": {
+      "scorer_team_score": "[-0.02 * max_steps, 1.0] (i.e. [-1.2, 1.0] for diff<=5)",
+      "scorer_agent_scores": "[0.0, 1.0]",
+      "step_reward": "[-0.05 * 4 * N * max_steps, 6 * N]",
+      "episode_return": "[max_steps * step_low, max_steps * step_high]"
+    },
+    "bazaar": {
+      "scorer_team_score": "[-2000.0, 2000.0] (bounded by total endowment utility)",
+      "scorer_agent_scores": "[-1000.0, 1000.0]",
+      "step_reward": "[-500.0, 500.0] (telescoping delta_U)",
+      "episode_return": "Equals realized agent surplus under RewardMode.INDIVIDUAL"
+    },
+    "beacon": {
+      "scorer_team_score": "[-(0.25*max_steps + 0.05*N*max_energy), 100.0]",
+      "scorer_agent_scores": "[-0.05*max_energy, 100.0]",
+      "step_reward": "[-(0.05*N + 0.25), 22.0*N + 4.0]",
+      "episode_return": "[score_low, sum_steps * step_high]"
+    }
+  },
+  "envs": {
+    "gridlock": {
+      "donothing_score_mean": 0.22938354503191785,
+      "baseline_controller_score_mean": 0.4021773141557461,
+      "oracle_score_mean": 0.4250912464646759,
+      "oracle_improvement_over_donothing": 0.1957077014327581,
+      "random_score_mean": 0.3418030633635105
+    },
+    "bazaar": {
+      "donothing_score_mean": 0.0,
+      "baseline_controller_score_mean": 0.0,
+      "oracle_score_mean": 54.364,
+      "oracle_improvement_over_donothing": 54.364,
+      "random_score_mean": 5.1972
+    },
+    "beacon": {
+      "donothing_score_mean": -18.75,
+      "baseline_controller_score_mean": -18.75,
+      "oracle_score_mean": 31.92472,
+      "oracle_improvement_over_donothing": 50.67472,
+      "random_score_mean": -22.16
+    }
+  }
+}

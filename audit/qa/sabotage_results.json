@@ -1,0 +1,38 @@
+[
+  {
+    "variant": "scorer_always_1",
+    "caught": true,
+    "catching_test": "tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[scorer_always_1]",
+    "real_code_passes": true
+  },
+  {
+    "variant": "scorer_always_0",
+    "caught": true,
+    "catching_test": "tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[scorer_always_0]",
+    "real_code_passes": true
+  },
+  {
+    "variant": "ignore_seed",
+    "caught": true,
+    "catching_test": "tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[ignore_seed]",
+    "real_code_passes": true
+  },
+  {
+    "variant": "leak_hidden_state",
+    "caught": true,
+    "catching_test": "tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[leak_hidden_state]",
+    "real_code_passes": true
+  },
+  {
+    "variant": "no_reset",
+    "caught": true,
+    "catching_test": "tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[no_reset]",
+    "real_code_passes": true
+  },
+  {
+    "variant": "unbounded_reward",
+    "caught": true,
+    "catching_test": "tests/validation/test_validation_suite.py::test_broken_variants_are_all_caught[unbounded_reward]",
+    "real_code_passes": true
+  }
+]

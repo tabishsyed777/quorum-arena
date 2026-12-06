@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.request
 from typing import Any, Protocol, runtime_checkable
 
@@ -105,19 +106,30 @@ class RuleGuidedToolLLMClient:
 
 
 class OpenAICompatibleLLMClient:
-    """HTTP tool-calling LLM client using OpenAI-compatible chat completions API."""
+    """HTTP tool-calling LLM client supporting local Ollama and OpenAI-compatible endpoints."""
 
     def __init__(
         self,
         *,
-        model: str = "gpt-4o-mini",
+        model: str | None = None,
         api_key_env: str = "OPENAI_API_KEY",
-        base_url: str = "https://api.openai.com/v1/chat/completions",
-        timeout_s: float = 20.0,
+        base_url: str | None = None,
+        temperature: float = 0.0,
+        max_tokens: int = 32,
+        json_mode: bool = False,
+        timeout_s: float = 30.0,
     ) -> None:
-        self.model = model
-        self.api_key = os.environ.get(api_key_env, "")
-        self.base_url = base_url
+        self.model = model or os.environ.get("QUORUM_LLM_MODEL") or os.environ.get("OPENAI_MODEL") or "qwen2.5:3b"
+        self.base_url = (
+            base_url
+            or os.environ.get("QUORUM_LLM_BASE_URL")
+            or os.environ.get("OPENAI_BASE_URL")
+            or "http://localhost:11434/v1/chat/completions"
+        )
+        self.api_key = os.environ.get("QUORUM_LLM_API_KEY") or os.environ.get(api_key_env, "")
+        self.temperature = temperature
+        self.max_tokens = max_tokens
+        self.json_mode = json_mode
         self.timeout_s = timeout_s
 
     def complete(
@@ -126,33 +138,47 @@ class OpenAICompatibleLLMClient:
         system_prompt: str,
         user_prompt: str,
         tools: list[dict[str, Any]],
-    ) -> ToolCall:
-        if not self.api_key:
-            raise RuntimeError("API key environment variable is not set for OpenAICompatibleLLMClient")
-        payload = {
+    ) -> ToolCall | str:
+        is_local = "localhost" in self.base_url or "127.0.0.1" in self.base_url
+        if not self.api_key and not is_local:
+            raise RuntimeError(
+                "API key environment variable is not set for non-local OpenAICompatibleLLMClient"
+            )
+        payload: dict[str, Any] = {
             "model": self.model,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            "tools": tools,
-            "tool_choice": {"type": "function", "function": {"name": "submit_action"}},
-            "temperature": 0.0,
+            "temperature": self.temperature,
+            "max_tokens": self.max_tokens,
         }
+        if self.json_mode:
+            payload["response_format"] = {"type": "json_object"}
+        else:
+            payload["tools"] = tools
+            payload["tool_choice"] = {"type": "function", "function": {"name": "submit_action"}}
+
+        headers = {"Content-Type": "application/json"}
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+
         req = urllib.request.Request(
             self.base_url,
             data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {self.api_key}",
-            },
+            headers=headers,
             method="POST",
         )
         with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         msg = data["choices"][0]["message"]
-        tc = msg["tool_calls"][0]["function"]
-        return ToolCall(name=str(tc["name"]), arguments=json.loads(tc["arguments"]))
+        tool_calls = msg.get("tool_calls") or []
+        if tool_calls:
+            tc = tool_calls[0]["function"]
+            raw_args = tc["arguments"]
+            args = json.loads(raw_args) if isinstance(raw_args, str) else dict(raw_args)
+            return ToolCall(name=str(tc["name"]), arguments=args)
+        return str(msg.get("content", ""))
 
 
 class LLMPolicy:
@@ -165,13 +191,16 @@ class LLMPolicy:
         *,
         max_retries: int = 1,
         fallback_action: int = 0,
+        compact: bool = False,
     ) -> None:
         self._adapter = TextEnvAdapter(env)
         self._client = client
         self._max_retries = max_retries
         self._fallback_action = fallback_action
+        self._compact = compact
         self._agent_id: AgentID = "agent_00"
         self.invalid_calls = 0
+        self.timeout_calls = 0
         self.total_calls = 0
 
     def reset(self, agent_id: AgentID, scenario_public: dict[str, Any]) -> None:
@@ -183,20 +212,26 @@ class LLMPolicy:
         action_space: gym.Space[Any],
         info: dict[str, Any],
     ) -> Any:
-        prompt = self._adapter.render_observation(self._agent_id, observation, info)
-        tools = self._adapter.tool_schemas(self._agent_id)
+        prompt = self._adapter.render_observation(
+            self._agent_id, observation, info, compact=self._compact
+        )
+        tools = [] if self._compact else self._adapter.tool_schemas(self._agent_id)
         sys_prompt = (
-            "You are a rational multi-agent reinforcement learning agent. "
-            "Call `submit_action` with a valid integer action."
+            "Reply JSON {\"action\": <int>}."
+            if self._compact
+            else "You are a rational multi-agent reinforcement learning agent. Call `submit_action` with a valid integer action."
         )
         for _attempt in range(self._max_retries + 1):
             self.total_calls += 1
-            raw = self._client.complete(
-                system_prompt=sys_prompt, user_prompt=prompt, tools=tools
-            )
             try:
+                raw = self._client.complete(
+                    system_prompt=sys_prompt, user_prompt=prompt, tools=tools
+                )
                 return self._adapter.parse_tool_call(self._agent_id, raw)
-            except InvalidActionError:
+            except (TimeoutError, urllib.error.URLError):
+                self.timeout_calls += 1
+                self.invalid_calls += 1
+            except (InvalidActionError, json.JSONDecodeError, ValueError, KeyError):
                 self.invalid_calls += 1
         return (
             int(action_space.start)

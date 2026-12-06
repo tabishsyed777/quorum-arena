@@ -1,0 +1,84 @@
+{
+  "total_mutants": 122,
+  "killed": 110,
+  "survived": 12,
+  "survivor_breakdown": {
+    "cosmetic": 10,
+    "equivalent": 2,
+    "logic": 0
+  },
+  "survivors": [
+    {
+      "mutant_id": 2,
+      "classification": "cosmetic",
+      "reason": "Exception message / error-label string literal mutation",
+      "diff": "--- src/quorum_arena/core/scorer.py\n+++ src/quorum_arena/core/scorer.py\n@@ -21,7 +21,7 @@\n def verify_score_breakdown(breakdown: ScoreBreakdown) -> None:\n     \"\"\"Validate numerical consistency and completeness of a ScoreBreakdown.\"\"\"\n     for name, val in [\n-        (\"team_score\", breakdown.team_score),\n+        (\"XXteam_scoreXX\", breakdown.team_score),\n         (\"baseline_score\", breakdown.baseline_score),\n         (\"improvement_over_baseline\", breakdown.improvement_over_baseline),\n     ]:"
+    },
+    {
+      "mutant_id": 3,
+      "classification": "cosmetic",
+      "reason": "Exception message / error-label string literal mutation",
+      "diff": "--- src/quorum_arena/core/scorer.py\n+++ src/quorum_arena/core/scorer.py\n@@ -22,7 +22,7 @@\n     \"\"\"Validate numerical consistency and completeness of a ScoreBreakdown.\"\"\"\n     for name, val in [\n         (\"team_score\", breakdown.team_score),\n-        (\"baseline_score\", breakdown.baseline_score),\n+        (\"XXbaseline_scoreXX\", breakdown.baseline_score),\n         (\"improvement_over_baseline\", breakdown.improvement_over_baseline),\n     ]:\n         if not math.isfinite(val):"
+    },
+    {
+      "mutant_id": 4,
+      "classification": "cosmetic",
+      "reason": "Exception message / error-label string literal mutation",
+      "diff": "--- src/quorum_arena/core/scorer.py\n+++ src/quorum_arena/core/scorer.py\n@@ -23,7 +23,7 @@\n     for name, val in [\n         (\"team_score\", breakdown.team_score),\n         (\"baseline_score\", breakdown.baseline_score),\n-        (\"improvement_over_baseline\", breakdown.improvement_over_baseline),\n+        (\"XXimprovement_over_baselineXX\", breakdown.improvement_over_baseline),\n     ]:\n         if not math.isfinite(val):\n             raise ValueError(f\"ScoreBreakdown.{name} is not finite: {val}\")"
+    },
+    {
+      "mutant_id": 6,
+      "classification": "cosmetic",
+      "reason": "Exception message / error-label string literal mutation",
+      "diff": "--- src/quorum_arena/core/scorer.py\n+++ src/quorum_arena/core/scorer.py\n@@ -26,7 +26,7 @@\n         (\"improvement_over_baseline\", breakdown.improvement_over_baseline),\n     ]:\n         if not math.isfinite(val):\n-            raise ValueError(f\"ScoreBreakdown.{name} is not finite: {val}\")\n+            raise ValueError(f\"XXScoreBreakdown.{name} is not finite: {val}XX\")\n \n     for aid, val in breakdown.agent_scores.items():\n         if not math.isfinite(val):"
+    },
+    {
+      "mutant_id": 8,
+      "classification": "cosmetic",
+      "reason": "Exception message / error-label string literal mutation",
+      "diff": "--- src/quorum_arena/core/scorer.py\n+++ src/quorum_arena/core/scorer.py\n@@ -30,7 +30,7 @@\n \n     for aid, val in breakdown.agent_scores.items():\n         if not math.isfinite(val):\n-            raise ValueError(f\"ScoreBreakdown.agent_scores[{aid}] is not finite: {val}\")\n+            raise ValueError(f\"XXScoreBreakdown.agent_scores[{aid}] is not finite: {val}XX\")\n \n     for comp, val in breakdown.components.items():\n         if not math.isfinite(val):"
+    },
+    {
+      "mutant_id": 10,
+      "classification": "cosmetic",
+      "reason": "Exception message / error-label string literal mutation",
+      "diff": "--- src/quorum_arena/core/scorer.py\n+++ src/quorum_arena/core/scorer.py\n@@ -34,7 +34,7 @@\n \n     for comp, val in breakdown.components.items():\n         if not math.isfinite(val):\n-            raise ValueError(f\"ScoreBreakdown.components[{comp}] is not finite: {val}\")\n+            raise ValueError(f\"XXScoreBreakdown.components[{comp}] is not finite: {val}XX\")\n \n     expected_delta = breakdown.team_score - breakdown.baseline_score\n     if abs(expected_delta - breakdown.improvement_over_baseline) > 1e-7:"
+    },
+    {
+      "mutant_id": 16,
+      "classification": "cosmetic",
+      "reason": "Exception message / error-label string literal mutation",
+      "diff": "--- src/quorum_arena/core/scorer.py\n+++ src/quorum_arena/core/scorer.py\n@@ -39,7 +39,7 @@\n     expected_delta = breakdown.team_score - breakdown.baseline_score\n     if abs(expected_delta - breakdown.improvement_over_baseline) > 1e-7:\n         raise ValueError(\n-            \"ScoreBreakdown inconsistency: \"\n+            \"XXScoreBreakdown inconsistency: XX\"\n             f\"team_score - baseline_score = {expected_delta}, \"\n             f\"improvement_over_baseline = {breakdown.improvement_over_baseline}\"\n         )"
+    },
+    {
+      "mutant_id": 17,
+      "classification": "cosmetic",
+      "reason": "Exception message / error-label string literal mutation",
+      "diff": "--- src/quorum_arena/core/scorer.py\n+++ src/quorum_arena/core/scorer.py\n@@ -40,7 +40,7 @@\n     if abs(expected_delta - breakdown.improvement_over_baseline) > 1e-7:\n         raise ValueError(\n             \"ScoreBreakdown inconsistency: \"\n-            f\"team_score - baseline_score = {expected_delta}, \"\n+            f\"XXteam_score - baseline_score = {expected_delta}, XX\"\n             f\"improvement_over_baseline = {breakdown.improvement_over_baseline}\"\n         )"
+    },
+    {
+      "mutant_id": 18,
+      "classification": "cosmetic",
+      "reason": "Exception message / error-label string literal mutation",
+      "diff": "--- src/quorum_arena/core/scorer.py\n+++ src/quorum_arena/core/scorer.py\n@@ -41,7 +41,7 @@\n         raise ValueError(\n             \"ScoreBreakdown inconsistency: \"\n             f\"team_score - baseline_score = {expected_delta}, \"\n-            f\"improvement_over_baseline = {breakdown.improvement_over_baseline}\"\n+            f\"XXimprovement_over_baseline = {breakdown.improvement_over_baseline}XX\"\n         )\n \n     if not breakdown.state_digest:"
+    },
+    {
+      "mutant_id": 20,
+      "classification": "cosmetic",
+      "reason": "Exception message / error-label string literal mutation",
+      "diff": "--- src/quorum_arena/core/scorer.py\n+++ src/quorum_arena/core/scorer.py\n@@ -45,5 +45,5 @@\n         )\n \n     if not breakdown.state_digest:\n-        raise ValueError(\"ScoreBreakdown.state_digest must be non-empty\")\n+        raise ValueError(\"XXScoreBreakdown.state_digest must be non-emptyXX\")"
+    },
+    {
+      "mutant_id": 76,
+      "classification": "equivalent",
+      "reason": "Floating-point epsilon boundary around integer/zero surplus sums (sum_sq is 0.0 or >= 1.0)",
+      "diff": "--- src/quorum_arena/envs/bazaar/scorer.py\n+++ src/quorum_arena/envs/bazaar/scorer.py\n@@ -39,7 +39,7 @@\n         pos = [max(0.0, s) for s in agent_surplus.values()]\n         sum_pos = sum(pos)\n         sum_sq = sum(x * x for x in pos)\n-        jain_fairness = 1.0 if sum_sq <= 1e-12 else (sum_pos * sum_pos) / (len(agent_ids) * sum_sq)\n+        jain_fairness = 1.0 if sum_sq < 1e-12 else (sum_pos * sum_pos) / (len(agent_ids) * sum_sq)\n \n         surpluses = list(agent_surplus.values())\n         return ScoreBreakdown("
+    },
+    {
+      "mutant_id": 77,
+      "classification": "equivalent",
+      "reason": "Floating-point epsilon boundary around integer/zero surplus sums (sum_sq is 0.0 or >= 1.0)",
+      "diff": "--- src/quorum_arena/envs/bazaar/scorer.py\n+++ src/quorum_arena/envs/bazaar/scorer.py\n@@ -39,7 +39,7 @@\n         pos = [max(0.0, s) for s in agent_surplus.values()]\n         sum_pos = sum(pos)\n         sum_sq = sum(x * x for x in pos)\n-        jain_fairness = 1.0 if sum_sq <= 1e-12 else (sum_pos * sum_pos) / (len(agent_ids) * sum_sq)\n+        jain_fairness = 1.0 if sum_sq <= 2e-12 else (sum_pos * sum_pos) / (len(agent_ids) * sum_sq)\n \n         surpluses = list(agent_surplus.values())\n         return ScoreBreakdown("
+    }
+  ]
+}

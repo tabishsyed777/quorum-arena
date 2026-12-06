@@ -1,0 +1,32 @@
+{
+  "total_trajectories": 100,
+  "processes": [
+    {
+      "label": "proc1_utc_c",
+      "PYTHONHASHSEED": "1",
+      "LC_ALL": "C",
+      "TZ": "UTC"
+    },
+    {
+      "label": "proc2_ny_en_us",
+      "PYTHONHASHSEED": "424242",
+      "LC_ALL": "en_US.UTF-8",
+      "TZ": "America/New_York"
+    },
+    {
+      "label": "proc3_tokyo_posix",
+      "PYTHONHASHSEED": "987654321",
+      "LC_ALL": "POSIX",
+      "TZ": "Asia/Tokyo"
+    }
+  ],
+  "matches": 100,
+  "mismatches": [],
+  "sample_hashes": {
+    "bazaar_s1001_d2": "62662b9b4bd988a47deda5f9e1a40dee0c9e1f659f8811763ad0842022d2f288",
+    "bazaar_s1004_d5": "d4f4cc6cf460c6bcaa06441fc4063964161e4bb623c999739557e03f7ddf2f49",
+    "bazaar_s1007_d3": "87f5e350c50cbaff774a57ba16682ab1b34d1f22c3d566eb39fc5652b9009878",
+    "bazaar_s1010_d1": "d818cda7ce393d6a5c35dc0cabf3bb766854237e9737fdc1ccfeb3f9853229b2",
+    "bazaar_s1013_d4": "5aece994b9d3664f98fe5c0ed53ff067c3396a2b912b62a033d150b99a9e13a3"
+  }
+}

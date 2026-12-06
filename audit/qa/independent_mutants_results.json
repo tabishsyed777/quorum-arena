@@ -1,0 +1,9 @@
+{
+  "status": "NOT RUN",
+  "reason": "No external mutant JSON files present under audit/mutants_independent/",
+  "expected_files": [
+    "audit/mutants_independent/gridlock.json",
+    "audit/mutants_independent/bazaar.json",
+    "audit/mutants_independent/beacon.json"
+  ]
+}

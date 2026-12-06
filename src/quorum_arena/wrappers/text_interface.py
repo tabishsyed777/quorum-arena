@@ -66,9 +66,28 @@ class TextEnvAdapter:
         agent_id: AgentID,
         observation: Any,
         info: dict[str, Any],
+        *,
+        compact: bool = False,
     ) -> str:
         """Render a deterministic structured text prompt for an LLM agent."""
-        payload = {
+        filtered_info = {
+            k: self._to_plain(v)
+            for k, v in sorted(info.items())
+            if k not in ("reward_individual", "reward_team", "comm_stats", "marginal_values")
+        }
+        if compact:
+            space = self.env.action_space(agent_id)
+            n_acts = int(space.n) if isinstance(space, gym.spaces.Discrete) else 2
+            payload: dict[str, Any] = {
+                "env": self.env.env_name,
+                "agent": agent_id,
+                "step": self.env.step_count,
+                "info": filtered_info,
+                "valid_action": f"0..{n_acts - 1}",
+            }
+            return f"Reply JSON {{\"action\": <int>}}.\n{canonical_json(payload)}"
+
+        full_payload = {
             "env_name": self.env.env_name,
             "agent_id": agent_id,
             "step": self.env.step_count,
@@ -83,7 +102,7 @@ class TextEnvAdapter:
         return (
             f"You are {agent_id} in {self.env.env_name} (step {self.env.step_count}).\n"
             f"Choose a valid action by calling `submit_action`.\n"
-            f"STATE:\n{canonical_json(payload)}"
+            f"STATE:\n{canonical_json(full_payload)}"
         )
 
     def parse_tool_call(self, agent_id: AgentID, call: ToolCall | str) -> Any:

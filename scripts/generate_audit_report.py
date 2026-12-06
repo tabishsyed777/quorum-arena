@@ -38,11 +38,12 @@ def main() -> int:
     for env_name in ("gridlock", "bazaar", "beacon"):
         for pname in ("null_donothing", "random", "heuristic_public", "llm_tool_loop_sim"):
             r = row_map[(env_name, pname)]
+            display_name = "llm_tool_loop_sim [STUB]" if pname == "llm_tool_loop_sim" else pname
             sc = r["score"]
             dn = r["donothing_score"]
             imp = r["improvement_over_donothing"]
             baseline_lines.append(
-                f"| `{env_name}` | `{pname}` | {r['num_episodes']} | "
+                f"| `{env_name}` | `{display_name}` | {r['num_episodes']} | "
                 f"{_fmt_ci(sc['mean'], sc['ci95_low'], sc['ci95_high'])} | "
                 f"{dn['mean']:.3f} | "
                 f"{_fmt_ci(imp['mean'], imp['ci95_low'], imp['ci95_high'])} |"
@@ -216,8 +217,8 @@ Every training run saved both its step-0 (`before`) and post-training (`after`) 
 
 ## 7. Limitations & Future Work
 
-1. **Short Local PPO Budgets & Bazaar Exploration:** On 6-core CPU budgets (25 MAPPO updates / 16 self-play generations), `BeaconEnv` MAPPO and `BazaarEnv` self-play underperform domain heuristics. Action masking over invalid bids/asks in `BazaarEnv` and longer GPU runs (24GB GPU / Colab configs provided) are natural next steps.
-2. **Live External LLM API Benchmark:** `OpenAICompatibleLLMClient` is implemented and tested at the tool-loop boundary, while live remote API evaluation is marked **NOT RUN** (no external API credentials configured in offline sandbox); offline runs used `RuleGuidedToolLLMClient`.
+1. **Short Local PPO Budgets & Bazaar Exploration:** On 6-core CPU budgets (25 MAPPO updates / 16 self-play generations), `BeaconEnv` MAPPO and `BazaarEnv` self-play underperform domain heuristics. Action masking over invalid bids/asks in `BazaarEnv` and longer GPU runs via `audit/colab_gpu_check.ipynb` are natural next steps.
+2. **Live External LLM API Benchmark:** `OpenAICompatibleLLMClient` is implemented and tested at the tool-loop boundary; offline Phase 5 runs used `RuleGuidedToolLLMClient [STUB]` (not a real LLM).
 3. **CUDA Backend Verification:** CUDA execution path is implemented via `select_device("auto")` but **NOT RUN** on the arm64 macOS development host.
 """
     (repo / "reports").mkdir(parents=True, exist_ok=True)
