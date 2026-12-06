@@ -1,0 +1,16 @@
+To apply a mutant on disk:
+    mutmut apply <id>
+
+To show a mutant:
+    mutmut show <id>
+
+
+Survived 🙁 (12)
+
+---- src/quorum_arena/core/scorer.py (10) ----
+
+2-4, 6, 8, 10, 16-18, 20
+
+---- src/quorum_arena/envs/bazaar/scorer.py (2) ----
+
+76-77
