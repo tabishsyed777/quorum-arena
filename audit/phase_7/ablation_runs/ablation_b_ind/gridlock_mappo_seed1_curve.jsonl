@@ -1,0 +1,12 @@
+{"difficulty": 1.0, "loss": 72.81891632080078, "step": 0, "train_reward": 73.15833333333333, "train_score": 0.7205723905723905}
+{"difficulty": 1.0, "loss": 68.43402862548828, "step": 1, "train_reward": 67.3625, "train_score": 0.7164410630959627}
+{"difficulty": 1.0, "loss": 97.88142395019531, "step": 2, "train_reward": 69.45, "train_score": 0.7537184642409832}
+{"difficulty": 2.0, "loss": 189.5316619873047, "step": 3, "train_reward": 117.49166666666666, "train_score": 0.6187975233326348}
+{"difficulty": 2.0, "loss": 210.15101623535156, "step": 4, "train_reward": 123.35416666666667, "train_score": 0.6728483969390453}
+{"difficulty": 3.0, "loss": 50.17253112792969, "step": 5, "train_reward": 51.31666666666667, "train_score": 0.2352501097583831}
+{"difficulty": 3.0, "loss": 40.288177490234375, "step": 6, "train_reward": 49.15833333333333, "train_score": 0.22609365509829163}
+{"difficulty": 4.0, "loss": 62.35764694213867, "step": 7, "train_reward": 18.71666666666668, "train_score": 0.10962622487698577}
+{"difficulty": 4.0, "loss": 40.43446350097656, "step": 8, "train_reward": 21.387499999999985, "train_score": 0.11737997412603807}
+{"difficulty": 5.0, "loss": 106.47712707519531, "step": 9, "train_reward": -35.07916666666668, "train_score": -0.012325944654583568}
+{"difficulty": 5.0, "loss": 81.89398193359375, "step": 10, "train_reward": -40.95833333333334, "train_score": -0.025928631489423037}
+{"difficulty": 5.0, "loss": 97.8499526977539, "step": 11, "train_reward": -29.345833333333346, "train_score": -0.003494586303035637}

@@ -1,0 +1,1229 @@
+{
+  "a_communication": {
+    "ablation": "a_communication",
+    "variant_a": "comm_on",
+    "variant_b": "comm_off",
+    "n_seeds": 3,
+    "scores_a": [
+      32.60666666666667,
+      39.33333333333333,
+      31.68666666666667
+    ],
+    "scores_b": [
+      34.04333333333334,
+      32.18666666666667,
+      27.716666666666665
+    ],
+    "mean_a": 34.54222222222222,
+    "mean_b": 31.31555555555556,
+    "mean_diff_a_minus_b": 3.2266666666666666,
+    "ci95_diff": [
+      -7.553692817936977,
+      14.00702615127031
+    ],
+    "paired_p_value": 0.3267042247516092
+  },
+  "b_reward_mode": {
+    "comparison": {
+      "ablation": "b_reward_mode",
+      "variant_a": "team_reward",
+      "variant_b": "individual_reward",
+      "n_seeds": 3,
+      "scores_a": [
+        0.3176243020754159,
+        0.3554458141589621,
+        0.23938731251353354
+      ],
+      "scores_b": [
+        0.362168689701808,
+        0.2978162707027476,
+        0.36672302720469074
+      ],
+      "mean_a": 0.3041524762493038,
+      "mean_b": 0.3422359958697488,
+      "mean_diff_a_minus_b": -0.03808351962044492,
+      "ci95_diff": [
+        -0.26824318582358875,
+        0.19207614658269892
+      ],
+      "paired_p_value": 0.5503453541017702
+    },
+    "team_learning_curves": [
+      [
+        {
+          "update": 0.0,
+          "difficulty": 1.0,
+          "train_score": 0.720605931163156,
+          "train_reward": 292.11666666666673,
+          "loss": 1765.2283935546875
+        },
+        {
+          "update": 1.0,
+          "difficulty": 1.0,
+          "train_score": 0.7067277943209841,
+          "train_reward": 301.63333333333327,
+          "loss": 1997.0711669921875
+        },
+        {
+          "update": 2.0,
+          "difficulty": 1.0,
+          "train_score": 0.7488141782233292,
+          "train_reward": 300.2166666666667,
+          "loss": 2089.16943359375
+        },
+        {
+          "update": 3.0,
+          "difficulty": 2.0,
+          "train_score": 0.5804987588527127,
+          "train_reward": 441.93333333333334,
+          "loss": 3786.2490234375
+        },
+        {
+          "update": 4.0,
+          "difficulty": 2.0,
+          "train_score": 0.6331261369947113,
+          "train_reward": 472.20000000000005,
+          "loss": 3583.327392578125
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.2619362047482243,
+          "train_reward": 231.46666666666667,
+          "loss": 650.87841796875
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.2258621250581053,
+          "train_reward": 194.64999999999998,
+          "loss": 319.8226318359375
+        },
+        {
+          "update": 7.0,
+          "difficulty": 4.0,
+          "train_score": 0.10584031864814403,
+          "train_reward": 66.63333333333331,
+          "loss": 272.0122985839844
+        },
+        {
+          "update": 8.0,
+          "difficulty": 4.0,
+          "train_score": 0.13858717280433083,
+          "train_reward": 108.01666666666667,
+          "loss": 334.1445007324219
+        },
+        {
+          "update": 9.0,
+          "difficulty": 5.0,
+          "train_score": -0.0016479683755078467,
+          "train_reward": -119.45000000000005,
+          "loss": 1290.7528076171875
+        },
+        {
+          "update": 10.0,
+          "difficulty": 5.0,
+          "train_score": -0.003047181877854762,
+          "train_reward": -120.35000000000002,
+          "loss": 1141.3406982421875
+        },
+        {
+          "update": 11.0,
+          "difficulty": 5.0,
+          "train_score": -0.00982642187066964,
+          "train_reward": -132.05000000000004,
+          "loss": 1108.7618408203125
+        }
+      ],
+      [
+        {
+          "update": 0.0,
+          "difficulty": 1.0,
+          "train_score": 0.7205723905723905,
+          "train_reward": 292.6333333333333,
+          "loss": 1703.6875
+        },
+        {
+          "update": 1.0,
+          "difficulty": 1.0,
+          "train_score": 0.7003982460023238,
+          "train_reward": 262.93333333333334,
+          "loss": 1353.6812744140625
+        },
+        {
+          "update": 2.0,
+          "difficulty": 1.0,
+          "train_score": 0.7487559679739831,
+          "train_reward": 278.1666666666666,
+          "loss": 2111.3076171875
+        },
+        {
+          "update": 3.0,
+          "difficulty": 2.0,
+          "train_score": 0.6296715816514379,
+          "train_reward": 476.75000000000006,
+          "loss": 4267.44189453125
+        },
+        {
+          "update": 4.0,
+          "difficulty": 2.0,
+          "train_score": 0.645706221145442,
+          "train_reward": 473.2333333333333,
+          "loss": 4027.27099609375
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.23142617751092298,
+          "train_reward": 199.0666666666667,
+          "loss": 385.4273681640625
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.2308995505121828,
+          "train_reward": 199.29999999999995,
+          "loss": 349.5241394042969
+        },
+        {
+          "update": 7.0,
+          "difficulty": 4.0,
+          "train_score": 0.08247417782881154,
+          "train_reward": 36.06666666666663,
+          "loss": 440.70526123046875
+        },
+        {
+          "update": 8.0,
+          "difficulty": 4.0,
+          "train_score": 0.10347592861429901,
+          "train_reward": 65.99999999999999,
+          "loss": 352.15655517578125
+        },
+        {
+          "update": 9.0,
+          "difficulty": 5.0,
+          "train_score": -0.01733375951944166,
+          "train_reward": -144.3333333333334,
+          "loss": 1324.22802734375
+        },
+        {
+          "update": 10.0,
+          "difficulty": 5.0,
+          "train_score": -0.048924095975596125,
+          "train_reward": -203.6166666666667,
+          "loss": 1409.619384765625
+        },
+        {
+          "update": 11.0,
+          "difficulty": 5.0,
+          "train_score": 0.00251633995256804,
+          "train_reward": -106.63333333333333,
+          "loss": 1231.206298828125
+        }
+      ],
+      [
+        {
+          "update": 0.0,
+          "difficulty": 1.0,
+          "train_score": 0.6944859759913523,
+          "train_reward": 282.48333333333335,
+          "loss": 1590.6392822265625
+        },
+        {
+          "update": 1.0,
+          "difficulty": 1.0,
+          "train_score": 0.7394704010763915,
+          "train_reward": 283.73333333333335,
+          "loss": 1613.0703125
+        },
+        {
+          "update": 2.0,
+          "difficulty": 1.0,
+          "train_score": 0.7429554275442252,
+          "train_reward": 302.03333333333336,
+          "loss": 1921.219482421875
+        },
+        {
+          "update": 3.0,
+          "difficulty": 2.0,
+          "train_score": 0.6036559493643798,
+          "train_reward": 442.71666666666664,
+          "loss": 3168.74072265625
+        },
+        {
+          "update": 4.0,
+          "difficulty": 2.0,
+          "train_score": 0.6201254188167239,
+          "train_reward": 473.65000000000003,
+          "loss": 4113.1787109375
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.21806043504671901,
+          "train_reward": 188.9333333333334,
+          "loss": 545.9339599609375
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.2248805005712319,
+          "train_reward": 204.24999999999997,
+          "loss": 606.732177734375
+        },
+        {
+          "update": 7.0,
+          "difficulty": 4.0,
+          "train_score": 0.07460263880517044,
+          "train_reward": 27.866666666666646,
+          "loss": 414.55810546875
+        },
+        {
+          "update": 8.0,
+          "difficulty": 4.0,
+          "train_score": 0.12368836821299854,
+          "train_reward": 86.60000000000001,
+          "loss": 228.11863708496094
+        },
+        {
+          "update": 9.0,
+          "difficulty": 5.0,
+          "train_score": -0.04230567567002987,
+          "train_reward": -192.9333333333334,
+          "loss": 1099.710693359375
+        },
+        {
+          "update": 10.0,
+          "difficulty": 5.0,
+          "train_score": -0.01770909547231475,
+          "train_reward": -148.08333333333337,
+          "loss": 1161.3212890625
+        },
+        {
+          "update": 11.0,
+          "difficulty": 5.0,
+          "train_score": -0.03898654114262836,
+          "train_reward": -192.1333333333334,
+          "loss": 1351.7061767578125
+        }
+      ]
+    ],
+    "individual_learning_curves": [
+      [
+        {
+          "update": 0.0,
+          "difficulty": 1.0,
+          "train_score": 0.720605931163156,
+          "train_reward": 73.02916666666668,
+          "loss": 77.52729034423828
+        },
+        {
+          "update": 1.0,
+          "difficulty": 1.0,
+          "train_score": 0.7069258015234166,
+          "train_reward": 75.94999999999999,
+          "loss": 78.84117889404297
+        },
+        {
+          "update": 2.0,
+          "difficulty": 1.0,
+          "train_score": 0.747648978978257,
+          "train_reward": 75.35000000000001,
+          "loss": 91.69121551513672
+        },
+        {
+          "update": 3.0,
+          "difficulty": 2.0,
+          "train_score": 0.6212218094271236,
+          "train_reward": 117.6375,
+          "loss": 207.1957244873047
+        },
+        {
+          "update": 4.0,
+          "difficulty": 2.0,
+          "train_score": 0.642115035066228,
+          "train_reward": 119.67916666666667,
+          "loss": 168.33554077148438
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.26650625219178675,
+          "train_reward": 58.175000000000004,
+          "loss": 40.057777404785156
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.21660570271668766,
+          "train_reward": 47.05833333333334,
+          "loss": 25.668611526489258
+        },
+        {
+          "update": 7.0,
+          "difficulty": 4.0,
+          "train_score": 0.10413740225663308,
+          "train_reward": 16.137499999999996,
+          "loss": 67.25302124023438
+        },
+        {
+          "update": 8.0,
+          "difficulty": 4.0,
+          "train_score": 0.14016348303621468,
+          "train_reward": 27.304166666666664,
+          "loss": 42.791603088378906
+        },
+        {
+          "update": 9.0,
+          "difficulty": 5.0,
+          "train_score": -0.0009509250304152173,
+          "train_reward": -29.77083333333334,
+          "loss": 91.65445709228516
+        },
+        {
+          "update": 10.0,
+          "difficulty": 5.0,
+          "train_score": 0.000431423788102403,
+          "train_reward": -28.362500000000008,
+          "loss": 106.33821868896484
+        },
+        {
+          "update": 11.0,
+          "difficulty": 5.0,
+          "train_score": -0.0019767839746255476,
+          "train_reward": -29.43750000000001,
+          "loss": 84.94432830810547
+        }
+      ],
+      [
+        {
+          "update": 0.0,
+          "difficulty": 1.0,
+          "train_score": 0.7205723905723905,
+          "train_reward": 73.15833333333333,
+          "loss": 72.81891632080078
+        },
+        {
+          "update": 1.0,
+          "difficulty": 1.0,
+          "train_score": 0.7164410630959627,
+          "train_reward": 67.3625,
+          "loss": 68.43402862548828
+        },
+        {
+          "update": 2.0,
+          "difficulty": 1.0,
+          "train_score": 0.7537184642409832,
+          "train_reward": 69.45,
+          "loss": 97.88142395019531
+        },
+        {
+          "update": 3.0,
+          "difficulty": 2.0,
+          "train_score": 0.6187975233326348,
+          "train_reward": 117.49166666666666,
+          "loss": 189.5316619873047
+        },
+        {
+          "update": 4.0,
+          "difficulty": 2.0,
+          "train_score": 0.6728483969390453,
+          "train_reward": 123.35416666666667,
+          "loss": 210.15101623535156
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.2352501097583831,
+          "train_reward": 51.31666666666667,
+          "loss": 50.17253112792969
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.22609365509829163,
+          "train_reward": 49.15833333333333,
+          "loss": 40.288177490234375
+        },
+        {
+          "update": 7.0,
+          "difficulty": 4.0,
+          "train_score": 0.10962622487698577,
+          "train_reward": 18.71666666666668,
+          "loss": 62.35764694213867
+        },
+        {
+          "update": 8.0,
+          "difficulty": 4.0,
+          "train_score": 0.11737997412603807,
+          "train_reward": 21.387499999999985,
+          "loss": 40.43446350097656
+        },
+        {
+          "update": 9.0,
+          "difficulty": 5.0,
+          "train_score": -0.012325944654583568,
+          "train_reward": -35.07916666666668,
+          "loss": 106.47712707519531
+        },
+        {
+          "update": 10.0,
+          "difficulty": 5.0,
+          "train_score": -0.025928631489423037,
+          "train_reward": -40.95833333333334,
+          "loss": 81.89398193359375
+        },
+        {
+          "update": 11.0,
+          "difficulty": 5.0,
+          "train_score": -0.003494586303035637,
+          "train_reward": -29.345833333333346,
+          "loss": 97.8499526977539
+        }
+      ],
+      [
+        {
+          "update": 0.0,
+          "difficulty": 1.0,
+          "train_score": 0.6944859759913523,
+          "train_reward": 70.62083333333334,
+          "loss": 74.29721069335938
+        },
+        {
+          "update": 1.0,
+          "difficulty": 1.0,
+          "train_score": 0.7094737729992814,
+          "train_reward": 68.45833333333333,
+          "loss": 63.767356872558594
+        },
+        {
+          "update": 2.0,
+          "difficulty": 1.0,
+          "train_score": 0.7302203701433999,
+          "train_reward": 74.48750000000001,
+          "loss": 80.65544891357422
+        },
+        {
+          "update": 3.0,
+          "difficulty": 2.0,
+          "train_score": 0.6393520220691669,
+          "train_reward": 116.61666666666667,
+          "loss": 159.0086669921875
+        },
+        {
+          "update": 4.0,
+          "difficulty": 2.0,
+          "train_score": 0.6473229700097053,
+          "train_reward": 124.1708333333333,
+          "loss": 222.63961791992188
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.24828900264638135,
+          "train_reward": 53.9625,
+          "loss": 38.26451110839844
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.23041792586140622,
+          "train_reward": 51.97916666666666,
+          "loss": 41.13155746459961
+        },
+        {
+          "update": 7.0,
+          "difficulty": 4.0,
+          "train_score": 0.0866756412832362,
+          "train_reward": 10.733333333333329,
+          "loss": 62.83417892456055
+        },
+        {
+          "update": 8.0,
+          "difficulty": 4.0,
+          "train_score": 0.13437902277842687,
+          "train_reward": 25.112499999999986,
+          "loss": 36.09918975830078
+        },
+        {
+          "update": 9.0,
+          "difficulty": 5.0,
+          "train_score": -0.019296334861478692,
+          "train_reward": -38.67083333333335,
+          "loss": 96.22869110107422
+        },
+        {
+          "update": 10.0,
+          "difficulty": 5.0,
+          "train_score": 0.0007523349678535407,
+          "train_reward": -28.691666666666674,
+          "loss": 81.182373046875
+        },
+        {
+          "update": 11.0,
+          "difficulty": 5.0,
+          "train_score": -0.029841641148680764,
+          "train_reward": -43.92500000000001,
+          "loss": 115.73761749267578
+        }
+      ]
+    ]
+  },
+  "c_curriculum": {
+    "comparison": {
+      "ablation": "c_curriculum",
+      "variant_a": "curriculum_1_to_5",
+      "variant_b": "fixed_diff_3",
+      "n_seeds": 3,
+      "scores_a": [
+        0.3176243020754159,
+        0.3554458141589621,
+        0.23938731251353354
+      ],
+      "scores_b": [
+        0.346495514770426,
+        0.06033356628348421,
+        0.1612488171155615
+      ],
+      "mean_a": 0.3041524762493038,
+      "mean_b": 0.1893592993898239,
+      "mean_diff_a_minus_b": 0.11479317685947994,
+      "ci95_diff": [
+        -0.2952701322353253,
+        0.5248564859542851
+      ],
+      "paired_p_value": 0.35160070057380355
+    },
+    "curriculum_learning_curves": [
+      [
+        {
+          "update": 0.0,
+          "difficulty": 1.0,
+          "train_score": 0.720605931163156,
+          "train_reward": 292.11666666666673,
+          "loss": 1765.2283935546875
+        },
+        {
+          "update": 1.0,
+          "difficulty": 1.0,
+          "train_score": 0.7067277943209841,
+          "train_reward": 301.63333333333327,
+          "loss": 1997.0711669921875
+        },
+        {
+          "update": 2.0,
+          "difficulty": 1.0,
+          "train_score": 0.7488141782233292,
+          "train_reward": 300.2166666666667,
+          "loss": 2089.16943359375
+        },
+        {
+          "update": 3.0,
+          "difficulty": 2.0,
+          "train_score": 0.5804987588527127,
+          "train_reward": 441.93333333333334,
+          "loss": 3786.2490234375
+        },
+        {
+          "update": 4.0,
+          "difficulty": 2.0,
+          "train_score": 0.6331261369947113,
+          "train_reward": 472.20000000000005,
+          "loss": 3583.327392578125
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.2619362047482243,
+          "train_reward": 231.46666666666667,
+          "loss": 650.87841796875
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.2258621250581053,
+          "train_reward": 194.64999999999998,
+          "loss": 319.8226318359375
+        },
+        {
+          "update": 7.0,
+          "difficulty": 4.0,
+          "train_score": 0.10584031864814403,
+          "train_reward": 66.63333333333331,
+          "loss": 272.0122985839844
+        },
+        {
+          "update": 8.0,
+          "difficulty": 4.0,
+          "train_score": 0.13858717280433083,
+          "train_reward": 108.01666666666667,
+          "loss": 334.1445007324219
+        },
+        {
+          "update": 9.0,
+          "difficulty": 5.0,
+          "train_score": -0.0016479683755078467,
+          "train_reward": -119.45000000000005,
+          "loss": 1290.7528076171875
+        },
+        {
+          "update": 10.0,
+          "difficulty": 5.0,
+          "train_score": -0.003047181877854762,
+          "train_reward": -120.35000000000002,
+          "loss": 1141.3406982421875
+        },
+        {
+          "update": 11.0,
+          "difficulty": 5.0,
+          "train_score": -0.00982642187066964,
+          "train_reward": -132.05000000000004,
+          "loss": 1108.7618408203125
+        }
+      ],
+      [
+        {
+          "update": 0.0,
+          "difficulty": 1.0,
+          "train_score": 0.7205723905723905,
+          "train_reward": 292.6333333333333,
+          "loss": 1703.6875
+        },
+        {
+          "update": 1.0,
+          "difficulty": 1.0,
+          "train_score": 0.7003982460023238,
+          "train_reward": 262.93333333333334,
+          "loss": 1353.6812744140625
+        },
+        {
+          "update": 2.0,
+          "difficulty": 1.0,
+          "train_score": 0.7487559679739831,
+          "train_reward": 278.1666666666666,
+          "loss": 2111.3076171875
+        },
+        {
+          "update": 3.0,
+          "difficulty": 2.0,
+          "train_score": 0.6296715816514379,
+          "train_reward": 476.75000000000006,
+          "loss": 4267.44189453125
+        },
+        {
+          "update": 4.0,
+          "difficulty": 2.0,
+          "train_score": 0.645706221145442,
+          "train_reward": 473.2333333333333,
+          "loss": 4027.27099609375
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.23142617751092298,
+          "train_reward": 199.0666666666667,
+          "loss": 385.4273681640625
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.2308995505121828,
+          "train_reward": 199.29999999999995,
+          "loss": 349.5241394042969
+        },
+        {
+          "update": 7.0,
+          "difficulty": 4.0,
+          "train_score": 0.08247417782881154,
+          "train_reward": 36.06666666666663,
+          "loss": 440.70526123046875
+        },
+        {
+          "update": 8.0,
+          "difficulty": 4.0,
+          "train_score": 0.10347592861429901,
+          "train_reward": 65.99999999999999,
+          "loss": 352.15655517578125
+        },
+        {
+          "update": 9.0,
+          "difficulty": 5.0,
+          "train_score": -0.01733375951944166,
+          "train_reward": -144.3333333333334,
+          "loss": 1324.22802734375
+        },
+        {
+          "update": 10.0,
+          "difficulty": 5.0,
+          "train_score": -0.048924095975596125,
+          "train_reward": -203.6166666666667,
+          "loss": 1409.619384765625
+        },
+        {
+          "update": 11.0,
+          "difficulty": 5.0,
+          "train_score": 0.00251633995256804,
+          "train_reward": -106.63333333333333,
+          "loss": 1231.206298828125
+        }
+      ],
+      [
+        {
+          "update": 0.0,
+          "difficulty": 1.0,
+          "train_score": 0.6944859759913523,
+          "train_reward": 282.48333333333335,
+          "loss": 1590.6392822265625
+        },
+        {
+          "update": 1.0,
+          "difficulty": 1.0,
+          "train_score": 0.7394704010763915,
+          "train_reward": 283.73333333333335,
+          "loss": 1613.0703125
+        },
+        {
+          "update": 2.0,
+          "difficulty": 1.0,
+          "train_score": 0.7429554275442252,
+          "train_reward": 302.03333333333336,
+          "loss": 1921.219482421875
+        },
+        {
+          "update": 3.0,
+          "difficulty": 2.0,
+          "train_score": 0.6036559493643798,
+          "train_reward": 442.71666666666664,
+          "loss": 3168.74072265625
+        },
+        {
+          "update": 4.0,
+          "difficulty": 2.0,
+          "train_score": 0.6201254188167239,
+          "train_reward": 473.65000000000003,
+          "loss": 4113.1787109375
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.21806043504671901,
+          "train_reward": 188.9333333333334,
+          "loss": 545.9339599609375
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.2248805005712319,
+          "train_reward": 204.24999999999997,
+          "loss": 606.732177734375
+        },
+        {
+          "update": 7.0,
+          "difficulty": 4.0,
+          "train_score": 0.07460263880517044,
+          "train_reward": 27.866666666666646,
+          "loss": 414.55810546875
+        },
+        {
+          "update": 8.0,
+          "difficulty": 4.0,
+          "train_score": 0.12368836821299854,
+          "train_reward": 86.60000000000001,
+          "loss": 228.11863708496094
+        },
+        {
+          "update": 9.0,
+          "difficulty": 5.0,
+          "train_score": -0.04230567567002987,
+          "train_reward": -192.9333333333334,
+          "loss": 1099.710693359375
+        },
+        {
+          "update": 10.0,
+          "difficulty": 5.0,
+          "train_score": -0.01770909547231475,
+          "train_reward": -148.08333333333337,
+          "loss": 1161.3212890625
+        },
+        {
+          "update": 11.0,
+          "difficulty": 5.0,
+          "train_score": -0.03898654114262836,
+          "train_reward": -192.1333333333334,
+          "loss": 1351.7061767578125
+        }
+      ]
+    ],
+    "fixed_learning_curves": [
+      [
+        {
+          "update": 0.0,
+          "difficulty": 3.0,
+          "train_score": 0.23438809462044766,
+          "train_reward": 207.13333333333335,
+          "loss": 302.0415344238281
+        },
+        {
+          "update": 1.0,
+          "difficulty": 3.0,
+          "train_score": 0.25178164863561564,
+          "train_reward": 219.55000000000007,
+          "loss": 836.1199951171875
+        },
+        {
+          "update": 2.0,
+          "difficulty": 3.0,
+          "train_score": 0.2198214536383213,
+          "train_reward": 189.73333333333326,
+          "loss": 666.8099365234375
+        },
+        {
+          "update": 3.0,
+          "difficulty": 3.0,
+          "train_score": 0.233567953029694,
+          "train_reward": 208.8833333333333,
+          "loss": 403.2985534667969
+        },
+        {
+          "update": 4.0,
+          "difficulty": 3.0,
+          "train_score": 0.24705070722154518,
+          "train_reward": 218.58333333333334,
+          "loss": 689.403076171875
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.25279697391926603,
+          "train_reward": 220.28333333333333,
+          "loss": 482.7427673339844
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.2133639675439767,
+          "train_reward": 181.49999999999997,
+          "loss": 361.3813781738281
+        },
+        {
+          "update": 7.0,
+          "difficulty": 3.0,
+          "train_score": 0.22446485191931456,
+          "train_reward": 194.6,
+          "loss": 343.18878173828125
+        },
+        {
+          "update": 8.0,
+          "difficulty": 3.0,
+          "train_score": 0.24891465639329535,
+          "train_reward": 215.6,
+          "loss": 366.7026062011719
+        },
+        {
+          "update": 9.0,
+          "difficulty": 3.0,
+          "train_score": 0.22505225585881203,
+          "train_reward": 201.28333333333333,
+          "loss": 240.81964111328125
+        },
+        {
+          "update": 10.0,
+          "difficulty": 3.0,
+          "train_score": 0.25964204294000764,
+          "train_reward": 233.61666666666667,
+          "loss": 604.4238891601562
+        },
+        {
+          "update": 11.0,
+          "difficulty": 3.0,
+          "train_score": 0.27774743099878124,
+          "train_reward": 241.4666666666666,
+          "loss": 491.6014709472656
+        }
+      ],
+      [
+        {
+          "update": 0.0,
+          "difficulty": 3.0,
+          "train_score": 0.24156149298140828,
+          "train_reward": 212.26666666666665,
+          "loss": 504.0640869140625
+        },
+        {
+          "update": 1.0,
+          "difficulty": 3.0,
+          "train_score": 0.2509788194122511,
+          "train_reward": 219.01666666666668,
+          "loss": 630.2315673828125
+        },
+        {
+          "update": 2.0,
+          "difficulty": 3.0,
+          "train_score": 0.22747920323163603,
+          "train_reward": 193.35,
+          "loss": 338.1868896484375
+        },
+        {
+          "update": 3.0,
+          "difficulty": 3.0,
+          "train_score": 0.2275360571927345,
+          "train_reward": 200.83333333333326,
+          "loss": 281.28948974609375
+        },
+        {
+          "update": 4.0,
+          "difficulty": 3.0,
+          "train_score": 0.22064534137541655,
+          "train_reward": 198.75,
+          "loss": 520.5700073242188
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.21577992197195864,
+          "train_reward": 185.23333333333332,
+          "loss": 332.70623779296875
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.21491010243656553,
+          "train_reward": 183.93333333333337,
+          "loss": 659.1741333007812
+        },
+        {
+          "update": 7.0,
+          "difficulty": 3.0,
+          "train_score": 0.2537236896697961,
+          "train_reward": 219.36666666666667,
+          "loss": 769.374267578125
+        },
+        {
+          "update": 8.0,
+          "difficulty": 3.0,
+          "train_score": 0.22555417529330576,
+          "train_reward": 199.36666666666665,
+          "loss": 586.4019775390625
+        },
+        {
+          "update": 9.0,
+          "difficulty": 3.0,
+          "train_score": 0.24240459079441934,
+          "train_reward": 212.86666666666665,
+          "loss": 553.3836669921875
+        },
+        {
+          "update": 10.0,
+          "difficulty": 3.0,
+          "train_score": 0.22305212496014745,
+          "train_reward": 195.29999999999995,
+          "loss": 427.63385009765625
+        },
+        {
+          "update": 11.0,
+          "difficulty": 3.0,
+          "train_score": 0.23433788896371763,
+          "train_reward": 204.93333333333328,
+          "loss": 640.78515625
+        }
+      ],
+      [
+        {
+          "update": 0.0,
+          "difficulty": 3.0,
+          "train_score": 0.23503294002326505,
+          "train_reward": 196.11666666666667,
+          "loss": 343.08502197265625
+        },
+        {
+          "update": 1.0,
+          "difficulty": 3.0,
+          "train_score": 0.2022108986703343,
+          "train_reward": 177.83333333333334,
+          "loss": 485.1803894042969
+        },
+        {
+          "update": 2.0,
+          "difficulty": 3.0,
+          "train_score": 0.25102318081309677,
+          "train_reward": 212.21666666666667,
+          "loss": 757.4910278320312
+        },
+        {
+          "update": 3.0,
+          "difficulty": 3.0,
+          "train_score": 0.23347889664499774,
+          "train_reward": 202.45000000000002,
+          "loss": 401.8690185546875
+        },
+        {
+          "update": 4.0,
+          "difficulty": 3.0,
+          "train_score": 0.197270831761295,
+          "train_reward": 165.79999999999998,
+          "loss": 207.4225311279297
+        },
+        {
+          "update": 5.0,
+          "difficulty": 3.0,
+          "train_score": 0.23899762932859195,
+          "train_reward": 209.93333333333337,
+          "loss": 588.5353393554688
+        },
+        {
+          "update": 6.0,
+          "difficulty": 3.0,
+          "train_score": 0.23648522163264732,
+          "train_reward": 217.38333333333335,
+          "loss": 490.21881103515625
+        },
+        {
+          "update": 7.0,
+          "difficulty": 3.0,
+          "train_score": 0.2744498642411078,
+          "train_reward": 240.6,
+          "loss": 602.4596557617188
+        },
+        {
+          "update": 8.0,
+          "difficulty": 3.0,
+          "train_score": 0.2546900038515984,
+          "train_reward": 225.9666666666667,
+          "loss": 781.0448608398438
+        },
+        {
+          "update": 9.0,
+          "difficulty": 3.0,
+          "train_score": 0.2613844582079526,
+          "train_reward": 223.4,
+          "loss": 570.0752563476562
+        },
+        {
+          "update": 10.0,
+          "difficulty": 3.0,
+          "train_score": 0.25823407972804,
+          "train_reward": 232.61666666666665,
+          "loss": 793.7322387695312
+        },
+        {
+          "update": 11.0,
+          "difficulty": 3.0,
+          "train_score": 0.24418518265858732,
+          "train_reward": 214.86666666666667,
+          "loss": 652.6885375976562
+        }
+      ]
+    ]
+  },
+  "d_num_agents": {
+    "gridlock": {
+      "2": [
+        0.5611254423543369,
+        0.5876183101284692,
+        0.5807206281181521
+      ],
+      "4": [
+        0.44110031717087267,
+        0.4522133011307669,
+        0.4454101265262376
+      ],
+      "8": [
+        0.29839234086558714,
+        0.3376827755544971,
+        0.3337750132671981
+      ],
+      "16": [
+        0.19243330376718124,
+        0.15793718332996495,
+        0.18724159885340563
+      ]
+    },
+    "bazaar": {
+      "2": [
+        11.333333333333334,
+        17.166666666666668,
+        6.166666666666667
+      ],
+      "4": [
+        53.166666666666664,
+        46.166666666666664,
+        42.833333333333336
+      ],
+      "8": [
+        108.16666666666667,
+        121.83333333333333,
+        99.66666666666667
+      ],
+      "16": [
+        209.66666666666666,
+        224.83333333333334,
+        218.0
+      ]
+    },
+    "beacon": {
+      "2": [
+        14.258333333333333,
+        38.016666666666666,
+        26.875
+      ],
+      "4": [
+        34.01666666666667,
+        35.50833333333333,
+        34.675000000000004
+      ],
+      "8": [
+        14.625,
+        28.758333333333336,
+        32.699999999999996
+      ],
+      "16": [
+        5.874999999999997,
+        17.85833333333333,
+        4.891666666666668
+      ]
+    }
+  },
+  "e_observation_range": {
+    "scores_by_range": {
+      "1": [
+        23.023333333333333,
+        26.69333333333333,
+        25.993333333333332
+      ],
+      "2": [
+        32.6,
+        40.14999999999999,
+        32.22666666666667
+      ],
+      "3": [
+        34.29333333333333,
+        36.04,
+        30.90333333333333
+      ]
+    },
+    "comparison_r2_vs_r1": {
+      "ablation": "e_observation_range",
+      "variant_a": "sense_range_2",
+      "variant_b": "sense_range_1",
+      "n_seeds": 3,
+      "scores_a": [
+        32.6,
+        40.14999999999999,
+        32.22666666666667
+      ],
+      "scores_b": [
+        23.023333333333333,
+        26.69333333333333,
+        25.993333333333332
+      ],
+      "mean_a": 34.99222222222222,
+      "mean_b": 25.236666666666668,
+      "mean_diff_a_minus_b": 9.755555555555555,
+      "ci95_diff": [
+        0.7754279506045716,
+        18.73568316050654
+      ],
+      "paired_p_value": 0.04285032132141613
+    }
+  }
+}
