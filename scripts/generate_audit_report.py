@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
@@ -224,19 +225,94 @@ Every training run saved both its step-0 (`before`) and post-training (`after`) 
     (repo / "reports").mkdir(parents=True, exist_ok=True)
     (repo / "reports" / "REPORT.md").write_text(report_md, encoding="utf-8")
 
+    o500_qa = _load_json(audit / "qa" / "oracle_500x5_full.json")
+    llm_real = _load_json(audit / "qa" / "llm_real_results.json")
+    cov_comp = _load_json(audit / "qa" / "coverage_by_component.json")
+    flak = _load_json(audit / "qa" / "flakiness_20.json")
+    traj = _load_json(audit / "qa" / "trajectory_hashes_100.json")
+    qa_junit_tree = ET.parse(audit / "qa" / "junit.xml")
+    qa_root = qa_junit_tree.getroot()
+    qa_suites = [qa_root] if qa_root.tag == "testsuite" else list(qa_root.findall("testsuite"))
+    qa_tests = sum(int(s.attrib.get("tests", 0)) for s in qa_suites)
+    qa_fail = sum(
+        int(s.attrib.get("failures", 0)) + int(s.attrib.get("errors", 0)) for s in qa_suites
+    )
+    qa_passed = qa_tests - qa_fail
+
+    oracle_rows_readme = []
+    for e in ("gridlock", "bazaar", "beacon"):
+        eo = o500_qa[e]["oracle"]
+        en = o500_qa[e]["null"]
+        er = o500_qa[e]["random"]
+        oracle_rows_readme.append(
+            f"| `{e}` | {eo['score_mean']:.3f} [{eo['score_ci95'][0]:.3f}, {eo['score_ci95'][1]:.3f}] | "
+            f"{eo['pass_count']}/2500 ({eo['pass_rate']*100:.1f}%) | "
+            f"{en['score_mean']:.3f} | {er['score_mean']:.3f} | "
+            f"{eo['improvement_over_donothing_mean']:+.3f} |"
+        )
+
+    llm_rows_readme = []
+    for e in ("gridlock", "bazaar", "beacon"):
+        sr = row_map[(e, "llm_tool_loop_sim")]["score"]
+        rr = llm_real["envs"][e]
+        llm_rows_readme.append(
+            f"| `{e}` | {rr['score_mean']:+.3f} [{rr['score_ci95'][0]:+.3f}, {rr['score_ci95'][1]:+.3f}] | "
+            f"{rr['invalid_calls']}/{rr['total_calls']} ({rr['invalid_call_rate']*100:.1f}%) | "
+            f"{sr['mean']:+.3f} |"
+        )
+
     readme_md = f"""# QuorumArena
 
-**Verifiable multi-agent RL environments (cooperative, competitive, and mixed-motive) built for both classical RL (PettingZoo + PyTorch MAPPO) and LLM tool-calling agents.**
+[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/)
+[![PettingZoo](https://img.shields.io/badge/PettingZoo-Parallel%20%26%20AEC-brightgreen.svg)](https://pettingzoo.farama.org/)
+[![Tests](https://img.shields.io/badge/tests-{qa_passed}%2F{qa_tests}%20passing-brightgreen.svg)](audit/RESULTS.md)
+[![Scorer Coverage](https://img.shields.io/badge/scorer%20coverage-{cov_comp['scorer']['coverage_pct']:.0f}%25-brightgreen.svg)](audit/RESULTS.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Every score comes exclusively from the engine's authoritative state (`Scorer`), separated cleanly from training rewards (`RewardMode`), with cross-process deterministic replay (`SHA-256`) and full `N ∈ [2, 16]` scaling.
+**QuorumArena** is an open-source suite of deterministic, verifiable multi-agent reinforcement learning (MARL) environments spanning **cooperative** (`GridLockEnv`, `BeaconEnv`) and **competitive / mixed-motive** (`BazaarEnv`) domains, built so classical RL policies (PettingZoo + PyTorch IPPO/MAPPO/self-play) and LLM tool-calling agents (Ollama / OpenAI-compatible APIs) run on the exact same transition engine.
 
 ---
 
-## Demos
+## Live Environment Rollout Demos
 
 | `GridLockEnv` (Cooperative Traffic) | `BazaarEnv` (Mixed-Motive Trading) | `BeaconEnv` (Quorum Search) |
 | :---: | :---: | :---: |
 | ![GridLock Demo](docs/assets/gridlock_demo.gif) | ![Bazaar Demo](docs/assets/bazaar_demo.gif) | ![Beacon Demo](docs/assets/beacon_demo.gif) |
+
+---
+
+## Why QuorumArena?
+
+1. **Verifiable Engine-Only Scoring:** All benchmark scores are computed exclusively by a `Scorer` reading private internal engine state (`TrafficEngineState`, `SettlementLedger`, `BeaconEngineState`). Agent outputs and `CommChannel` messages can never fabricate trades, alter scores, or leak ground truth.
+2. **Strict Reward vs. Score Separation:** `RewardMode` (`TEAM`, `INDIVIDUAL`, `MIXED`, `BASELINE_DELTA`) controls only the step-level RL optimization signal, leaving `ScoreBreakdown` invariant across reward-shaping ablations.
+3. **Cross-Process Bitwise Determinism:** Isolated `PCG64` RNG streams (`make_rng`) and canonical JSON SHA-256 trajectory digests (`ReplayLogger` / `ReplayPlayer`) reproduce identically across fresh processes, `PYTHONHASHSEED`, locales, and timezones (`{traj['matches']}/{traj['total_trajectories']}` verified).
+4. **Unified Classical RL + LLM Interface:** Every environment scales across `N in [2, 16]` agents and difficulties `1-5`, exposing PettingZoo `ParallelEnv` & `AECEnv` wrappers alongside `TextEnvAdapter` for JSON/tool-calling LLMs.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Agent["Classical RL (PPO) / LLM (Tool Loop)"] -->|"Actions + Optional Comm"| Adapter["QuorumParallelEnv / QuorumAECEnv / TextEnvAdapter"]
+    Adapter --> Engine["BaseMultiAgentEnv (PCG64 RNG + Lifecycle Guards)"]
+    Engine -->|"Bandwidth & Topology Limits"| Comm["CommChannel (enabled switch, noise, latency)"]
+    Engine -->|"Step Rewards (RewardMode)"| Adapter
+    Engine -->|"Authoritative State Only"| Scorer["Scorer -> ScoreBreakdown"]
+    Engine -->|"Canonical JSONL"| Replay["ReplayLogger / ReplayPlayer (SHA-256)"]
+```
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [reports/REPORT.md](reports/REPORT.md), and the full QA audit in [audit/RESULTS.md](audit/RESULTS.md).
+
+---
+
+## Environments
+
+| Environment | Type | Agents (`N`) | Partial Observability | Communication | Authoritative Scorer |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| **`GridLockEnv`** | Cooperative Traffic Control | `2-16` | Local queues, immediate downstream occupancy, phase timer | Neighbor-only graph topology | Throughput rate - `0.02 * mean_delay`, anchored vs `FixedTimeController` & `DoNothing` |
+| **`BazaarEnv`** | Competitive / Mixed-Motive Negotiation | `2-16` | Private concave valuations, public order book (`8` slots) | All-to-all cheap talk chat | Realized surplus from atomic `SettlementLedger`, total welfare, Jain fairness |
+| **`BeaconEnv`** | Cooperative Search & Quorum Delivery | `2-16` | Ego-centric `5x5` crop masked by sensing range `R` | Configurable `enabled` ablation switch & spatial range | Delivered target value - time cost - energy cost |
 
 ---
 
@@ -248,7 +324,7 @@ uv pip install --python .venv/bin/python -e ".[dev,logging]"
 .venv/bin/python -m pytest -q
 ```
 
-### Classical RL (PettingZoo Parallel / AEC)
+### 1. Classical RL (PettingZoo Parallel / AEC)
 ```python
 from quorum_arena.envs import GridLockEnv
 from quorum_arena.wrappers import QuorumParallelEnv
@@ -258,18 +334,23 @@ obs, infos = pz_env.reset(seed=42)
 while pz_env.agents:
     actions = {{a: pz_env.action_space(a).sample() for a in pz_env.agents}}
     obs, rewards, terms, truncs, infos = pz_env.step(actions)
-score = pz_env.unwrapped_quorum.get_score()
+print(pz_env.unwrapped_quorum.get_score())
 ```
 
-### LLM Agent Tool-Call Loop
+### 2. Real LLM Tool-Calling Agents (Local Ollama or OpenAI-Compatible Endpoint)
 ```python
 from quorum_arena.envs import BeaconEnv
-from quorum_arena.policies import LLMPolicy, RuleGuidedToolLLMClient
+from quorum_arena.policies import LLMPolicy, OpenAICompatibleLLMClient
 
 env = BeaconEnv()
-obs, infos = env.reset(seed=7, difficulty=2, num_agents=4)
-client = RuleGuidedToolLLMClient()  # or OpenAICompatibleLLMClient(model="gpt-4o-mini")
-policies = {{a: LLMPolicy(env, client) for a in env.agent_ids}}
+obs, infos = env.reset(seed=1, difficulty=1, num_agents=2)
+client = OpenAICompatibleLLMClient(
+    model="qwen2.5:3b",
+    base_url="http://localhost:11434/v1/chat/completions",
+    temperature=0.0,
+    json_mode=True,
+)
+policies = {{a: LLMPolicy(env, client, compact=True) for a in env.agent_ids}}
 for a, p in policies.items():
     p.reset(a, env.get_public_state())
 while not env.is_done:
@@ -278,34 +359,73 @@ while not env.is_done:
 print(env.get_score())
 ```
 
----
-
-## Architecture
-
-```text
-BaseMultiAgentEnv (PCG64 RNG + Lifecycle Guards + RewardMode Mixer)
-   ├── CommChannel (enabled switch, topology, bandwidth/byte cap, noise)
-   ├── Scorer (reads private EngineState ONLY -> verifiable ScoreBreakdown)
-   ├── ReplayLogger / ReplayPlayer (canonical JSONL + SHA-256 verification)
-   └── Wrappers: QuorumParallelEnv | QuorumAECEnv | TextEnvAdapter (LLM tools)
+### 3. Training, Evaluation, & Full Audit Pipeline
+```bash
+.venv/bin/python scripts/run_eval.py                 # Phase 5 baseline & Elo evaluation
+WANDB_MODE=offline .venv/bin/python scripts/run_train.py  # MAPPO + Bazaar self-play + curriculum
+.venv/bin/python scripts/run_ablations.py            # Paired ablations (a-e) + exploit audit
+PKG=quorumarena N=500 EPISODES=10000 bash audit/quality.sh  # Full QA verification suite
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [reports/REPORT.md](reports/REPORT.md) for full details.
+---
+
+## Audit-Verified Benchmark Results
+
+### 500 Seeds x 5 Difficulties (2,500 Episodes per Policy/Env)
+
+![500x5 Oracle vs Baselines](docs/assets/oracle_vs_baselines_500x5.png)
+
+| Environment | Public-Obs Oracle Mean [95% CI] | Oracle Success Rate | Do-Nothing Mean | Random Mean | Oracle Delta vs Do-Nothing |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+{chr(10).join(oracle_rows_readme)}
+
+### Training (Reloaded Checkpoints) & Paired Ablations
+
+![Training and Ablations](docs/assets/training_and_ablations.png)
+
+| Environment | Algorithm | Before Reload (95% CI) | After Reload (95% CI) | Delta (After - Before) |
+| :--- | :--- | ---: | ---: | ---: |
+{chr(10).join(p6_lines)}
+
+*Honest findings:* `GridLockEnv` MAPPO improved (`+0.1209`) and `BeaconEnv` MAPPO improved (`+4.0340`), while short-budget `BazaarEnv` self-play regressed (`-1.9200`) due to collapsing to `PASS` / concentrated bilateral trades (`audit/phase_7/exploit_audit.json`).
+
+### Real Local LLM (`qwen2.5:3b`, temp=0.0) vs Offline `[STUB]`
+
+![Real LLM vs Stub](docs/assets/llm_real_vs_stub.png)
+
+| Environment | Real `Ollama qwen2.5:3b` (9 eps, 95% CI) | Invalid Call Rate | `RuleGuidedToolLLMClient [STUB]` (25 eps) |
+| :--- | ---: | ---: | ---: |
+{chr(10).join(llm_rows_readme)}
+
+### Verification, Coverage, & Scorer Mutation Testing
+
+![Verification Summary](docs/assets/verification_summary.png)
+
+- **Test Suite:** `{qa_passed}/{qa_tests}` passing (`{flak['total_runs']}/{flak['total_runs']}` randomized-order + `PYTHONHASHSEED` runs with `0` flaky tests)
+- **Component Coverage:** `scorer` `{cov_comp['scorer']['coverage_pct']:.2f}%`, `env_core` `{cov_comp['env_core']['coverage_pct']:.2f}%`, `generator` `{cov_comp['generator']['coverage_pct']:.2f}%`, `comm` `{cov_comp['comm']['coverage_pct']:.2f}%`
+- **Mutation Testing (`mutmut`):** `{p8_mut['killed']}/{p8_mut['total_mutants']}` scorer mutants killed (`{sb['cosmetic']}` cosmetic, `{sb['equivalent']}` equivalent, **`{sb['logic']}` logic survivors**)
+- **Throughput (10,000 episodes):** `{perf['steps_per_sec']}` steps/sec (`p50={perf['step_latency_ms']['p50']}ms`, `p95={perf['step_latency_ms']['p95']}ms`, peak `tracemalloc={perf['peak_traced_memory_mb']} MB`)
+- **Items Marked `NOT RUN` on Host:** CUDA Colab check (`audit/colab_gpu_check.py`), Docker check (`audit/docker_check.sh` — daemon unavailable), W&B cloud sync (`wandb sync wandb/offline-run-*`), and independent second-model mutants (`audit/load_independent_mutants.py`).
 
 ---
 
-## Benchmark Results (Audit-Verified from `audit/`)
+## Repository Layout
 
-### 500 Seeds x 5 Difficulties (2,500 episodes/env)
-
-| Environment | Public-Obs Oracle (95% CI) | Δ vs Env Baseline | Do-Nothing (100x5) | Random (100x5) |
-| :--- | ---: | ---: | ---: | ---: |
-{chr(10).join(f"| `{e}` | {_fmt_ci(o500[e]['oracle_team_score_mean'], o500[e]['oracle_team_score_ci95'][0], o500[e]['oracle_team_score_ci95'][1])} | {o500[e]['oracle_improvement_over_baseline_mean']:+.3f} | {o500[e]['null_baseline_mean_100x5']:.3f} | {o500[e]['random_baseline_mean_100x5']:.3f} |" for e in ("gridlock", "bazaar", "beacon"))}
-
-### Verification & Performance Summary
-- **Tests:** `{p8_sum['junit']['passed']}/{p8_sum['junit']['tests']}` passing (`{p8_sum['line_coverage_pct']}%` line coverage), `20/20` randomized-order runs passing
-- **Mutation Testing (`mutmut`):** `{p8_mut['killed']}/{p8_mut['total_mutants']}` killed, `0` logic survivors (`{sb['cosmetic']}` cosmetic, `{sb['equivalent']}` equivalent)
-- **Throughput (10,000 episodes):** `{perf['steps_per_sec']}` steps/sec (`p50={perf['step_latency_ms']['p50']}ms`, peak traced memory `{perf['peak_traced_memory_mb']} MB`)
+```text
+quorum-arena/
+├── src/quorum_arena/
+│   ├── core/        # BaseMultiAgentEnv, Scenario, CommChannel, Scorer, ReplayLogger, Evaluator
+│   ├── wrappers/    # QuorumParallelEnv, make_aec_env, TextEnvAdapter
+│   ├── envs/        # gridlock/, bazaar/, beacon/
+│   ├── policies/    # NullPolicy, RandomPolicy, HeuristicPolicies, PPONetworks, LLMPolicy
+│   ├── training/    # MAPPO/IPPO trainer, Bazaar population self-play, checkpointing
+│   └── eval/        # CI/Elo/exploitability metrics, paired ablations, exploit auditor
+├── configs/         # YAML environment, training, and evaluation configs
+├── scripts/         # Eval, training, ablations, validation, GIF & chart renderers
+├── tests/           # Unit, env (15+ each), policy/training, and validation/mutation tests
+├── audit/           # Quality runner, Colab GPU check, Docker check, RESULTS.md, raw QA logs
+└── reports/         # Programmatically generated arXiv-style REPORT.md
+```
 
 ## License
 
