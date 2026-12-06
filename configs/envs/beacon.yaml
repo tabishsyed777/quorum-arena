@@ -1,0 +1,10 @@
+env_name: beacon
+num_agents: 4
+difficulty: 3
+reward_mode: team
+comm:
+  enabled: true
+  topology: all
+  max_messages_per_step: 1
+  max_bytes_per_message: 64
+  latency_steps: 1

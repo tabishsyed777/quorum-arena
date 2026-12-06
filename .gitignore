@@ -43,6 +43,8 @@ runs/
 *.pth
 *.mp4
 *.gif
+!docs/assets/*.gif
+.mutmut-cache
 
 # OS / Editor
 .DS_Store
